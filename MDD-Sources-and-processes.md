@@ -36,7 +36,7 @@ Note: there are significant differences between the form of requirements and con
 CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
 
 **TODO**:
-* Knut - Study scripts. 
+* Knut - Study CityGML scripts. 
 
 ***
 
@@ -65,3 +65,4 @@ CityGML: Exported with EA templates + copy-paste into the main document. Worked 
 
 # Supporting documentation
 Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. Written in AsciiDoc, Word or other tools and combined with the derived model documentation.
+See also opportunities in EA for linking to written text: https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/7/comments/2
