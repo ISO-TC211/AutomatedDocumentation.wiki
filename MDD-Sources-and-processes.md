@@ -40,6 +40,16 @@ CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocum
 
 ***
 
+***
+# Normative statements
+Requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
+
+Questions/discussions: 
+* Model for the statements
+* How to prepare the statements according to the model? Cannot expect everyone to know XML editing
+* How to insert statements in the final document? Scripts as for CityGML? 
+
+
 # Model documentation
 The model documentation is the main outcome of the UML model, with two main parts:
 * Summary tables
