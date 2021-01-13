@@ -64,6 +64,10 @@ CityGML: Exported with EA templates + copy-paste into the main document. Worked 
 * CityGML EA Template for summary tables: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/Summary-Tables.xml
 * CityGML EA Template for data dictionary: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/CityGML-Data-Dictionary.xml
 
+Other solutions: 
+* ShapeChange (similar result as with EA Templates)
+* Metanorma
+
 **Questions**: 
 * How to combine with written text? CityGML: Copy-paste.
 * Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
