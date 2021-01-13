@@ -14,6 +14,9 @@ The clause on normative references contains a formatted list of standards that t
 
 CityGML: Written manually
 
+## TODOs
+* Develop scripts for documenting references in the HM
+
 ***
 
 # Terms and definitions
@@ -35,20 +38,25 @@ Note: there are significant differences between the form of requirements and con
 
 CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
 
-**TODO**:
-* Knut - Study CityGML scripts. 
+## Questions
+How should conformance classes and tests be prepared? 
+* CityGML has used AsciiDoc templates: https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML/Templates
+* Other options: XML according to the model for normative statements
+
+**We cannot expect everyone to know XML or AsciiDoc editing**
 
 ***
 
 ***
 # Normative statements
-Requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
+Need to develop a model for requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
 
-Questions/discussions: 
-* Model for the statements
-* How to prepare the statements according to the model? Cannot expect everyone to know XML editing
-* How to insert statements in the final document? Scripts as for CityGML? 
+## Questions/discussions: 
+* How to prepare the statements according to the model? Cannot expect everyone to know XML editing. Ref https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes/_edit#questions
+* How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
 
+## TODOs
+* Develop the model
 
 # Model documentation
 The model documentation is the main outcome of the UML model, with two main parts:
@@ -57,23 +65,23 @@ The model documentation is the main outcome of the UML model, with two main part
 
 ## Source and processing
 The source is the UML model. 
-The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. 
+The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. Further processing in Metanorma, Word, AscittDoc
 
-CityGML: Exported with EA templates + copy-paste into the main document. Worked fine. Not direct links as illustrated for Metanorma in https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Documentation%20tools/20200820-iso-tc211-model-based-authoring.pdf?
+CityGML: Exported with EA templates (RTF) + copy-paste into the main document. Worked fine. Not direct links as illustrated for Metanorma in https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Documentation%20tools/20200820-iso-tc211-model-based-authoring.pdf?
 
 * CityGML EA Template for summary tables: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/Summary-Tables.xml
 * CityGML EA Template for data dictionary: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/CityGML-Data-Dictionary.xml
 
 Other solutions: 
 * ShapeChange (similar result as with EA Templates)
-* Metanorma
+* Metanorma accessing 
+* EA and ShapeChange approaches from the previous AdHoc Group: https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels
 
-**Questions**: 
-* How to combine with written text? CityGML: Copy-paste.
+## Questions 
+* How to combine with written text? CityGML: Copy-paste. Save as AsciiDoc for inclusion in the final document. 
 * Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
 
-**TODO**:
-* Ron - Study EA Templates and compare to Metanorma. 
+
 
 ***
 
