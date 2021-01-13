@@ -66,7 +66,7 @@ CityGML: Exported with EA templates + copy-paste into the main document. Worked 
 
 **Questions**: 
 * How to combine with written text? CityGML: Copy-paste.
-* Order of packages and elements? CityGML: Came out alphabetically, manual editing. M
+* Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
 
 **TODO**:
 * Ron - Study EA Templates and compare to Metanorma. 
