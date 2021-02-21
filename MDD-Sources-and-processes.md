@@ -1,3 +1,15 @@
+# Overview
+
+Documentation part|UML (EA Documentation templates, ShapeChange, Derive from XMI ...)|Written text (MS Word, AsciiDoc etc)|Other|
+|---------------------------------------------|---------------------------------------------|---------------------------------------------|----|
+|[Normative references](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-references)|A list of normative references based on dependencies in the UML model can be exported from EA.|Manual editing may be required in addition. Some standards have normative references that cannot be expressed in UML.|
+|[Terms and definitions](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#terms-and-definitions)||Written text with new defintitions|Existing definitions could possibly be exported from Geolexica|
+|[Conformance](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Could be modelled in UML?|Manual editing may be required in addition|Could be described as instances of the ISO 19105 conceptual model|
+|[Model documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#model-documentation)|Derived from UML |May need manual editing for combining with supporting documentation|
+|[Normative statements](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-statements)|Could be modelled in UML?|Manual editing may be required in addition for combining with model documentation and supporting documentation|
+|[Supporting documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#supporting-documentation)||May need to be combined with derived documentation|
+|[Abstract test suite](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Could be modelled in UML?|Manual editing may be required in addition|Could be described as instances of the ISO 19105 conceptual model|
+
 # General remarks
 Much information can be stored and derived from Enterprise Architect. However, three matters are important:
 * We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
@@ -33,10 +45,11 @@ CityGML: Written manually
 The clauses on conformance and abstract test suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between conformance and normative statements. 
 
 ## Source and processing
-Can requirements and conformance classes be maintained in, e.g., XML files based on a schema derived from ISO 19105 and the requirements model? 
+* Could possibly be described as instances of the ISO 19105 Conceptual model, in XML or in UML Instance diagrams.  
 Note: there are significant differences between the form of requirements and conformance classes from standard to standard. Not everything can be related to the UML model. 
-
-CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
+* Another option could be Requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
+(Not part of the UML metamodel)
+* CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
 
 ## Questions
 How should conformance classes and tests be prepared? 
@@ -49,14 +62,17 @@ How should conformance classes and tests be prepared?
 
 ***
 # Normative statements
-Need to develop a model for requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
+Need to develop a conceptual model for requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
 
 ## Questions/discussions: 
 * How to prepare the statements according to the model? Cannot expect everyone to know XML editing. Ref https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes/_edit#questions
+* Instances of the conceptual model, implemented in XML or in UML Instance diagrams?
+* Could be modelled as requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
+(Not part of the UML metamodel)
 * How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
 
 ## TODOs
-* Develop the model
+* Develop the conceptual model
 
 # Model documentation
 The model documentation is the main outcome of the UML model, with two main parts:
