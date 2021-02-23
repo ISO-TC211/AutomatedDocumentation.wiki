@@ -69,6 +69,7 @@ Need to develop a conceptual model for requirements, recommendations, permission
 * Instances of the conceptual model, implemented in XML or in UML Instance diagrams?
 * Could be modelled as requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
 (Not part of the UML metamodel)
+* Modelled as classes according to a UML Profile with stereotypes for requirements class, normative statements etc..., ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5/comments/13 
 * How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
 
 ## TODOs
