@@ -15,6 +15,8 @@ Much information can be stored and derived from Enterprise Architect. However, t
 * We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
 * There needs to be a balance between the effort put into automated documentation and the output achieved. If it gets too complex to derive some part of the documentation, it may not be worth doing it automatically. 
 * Automatization that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
+* Early involvement with project teams is essential for implementation of MDD as a way of working. Showing the efforts and requirements.
+* TODO: Describe the model requirements and the documentation process. Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx based on findings from this group. Github only, not Word document.
 
 ***
 
@@ -64,6 +66,8 @@ How should conformance classes and tests be prepared?
 # Normative statements
 Need to develop a conceptual model for requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
 
+The terminology in the model needs to be according to the ISO terminology. The OGC model differs from the ISO terminology.
+
 ## Questions/discussions: 
 * How to prepare the statements according to the model? Cannot expect everyone to know XML editing. Ref https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes/_edit#questions
 * Instances of the conceptual model, implemented in XML or in UML Instance diagrams?
@@ -82,7 +86,7 @@ The model documentation is the main outcome of the UML model, with two main part
 
 ## Source and processing
 The source is the UML model. 
-The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. Further processing in Metanorma, Word, AscittDoc
+The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. Further processing in Metanorma, Word, AsciiDoc
 
 CityGML: Exported with EA templates (RTF) + copy-paste into the main document. Worked fine. Not direct links as illustrated for Metanorma in https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Documentation%20tools/20200820-iso-tc211-model-based-authoring.pdf?
 
@@ -90,14 +94,15 @@ CityGML: Exported with EA templates (RTF) + copy-paste into the main document. W
 * CityGML EA Template for data dictionary: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/CityGML-Data-Dictionary.xml
 
 Other solutions: 
-* ShapeChange (similar result as with EA Templates)
-* Metanorma accessing 
+* ShapeChange (similar result as with EA Templates): https://miro.com/app/board/o9J_lSmkPKs=/
+* Metanorma, accessing XMI files: https://user-images.githubusercontent.com/11865/108844260-d59b1280-7616-11eb-9b01-c1c106354e3d.png
 * EA and ShapeChange approaches from the previous AdHoc Group: https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels
+
+TODO: Ribose will test Metanorma for deriving the CityGML documentation, and compare with the current documentation.
 
 ## Questions 
 * How to combine with written text? CityGML: Copy-paste. Save as AsciiDoc for inclusion in the final document. 
 * Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
-
 
 
 ***
