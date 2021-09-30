@@ -8,6 +8,7 @@ The scope of the ISO/TC 211 ad hoc group on Automated documentation is to develo
 * [Meeting #5, 2021 03 16](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/Meeting-%235,-2021-03-16)
 * [Meeting #6, 2021 04 23](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/Meeting-%236,-2021-04-23)
 * [Meeting #7, 2021 05 20](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/Meeting-%237,-2021-05-20)
+* [Meeting #8, 2021 09 30](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/Meeting-%238,-2021-09-30)
 
 ## Normative statements
 Normative statements, conformance classes and test are often written in pure text, not as executable code. Questions have been raised whether they should be machine-readable and possibly also machine-testable. however, not all statements can be machine-testable. 
