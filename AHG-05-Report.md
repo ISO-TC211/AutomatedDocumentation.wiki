@@ -1,15 +1,15 @@
 ISO/TC 211 Geographic information/Geomatics
-# Ad Hoc Group to develop a structure for machine-readable normative statements and study model-driven documentation of standards
+## Ad Hoc Group to develop a structure for machine-readable normative statements and study model-driven documentation of standards
 
-Report to ISO/TC 211 Plenary
+### Report to the ISO/TC 211 Plenary
 Initial outline, Knut Jetlund, 26th Octorber 2021
 
 # Introduction
 This ad hoc group was established by CIB Resolution 2020-05 in June 2020:
 
-_"**Ad hoc group on automated documentation**_
+_**Ad hoc group on automated documentation**_
 
-_ISO/TC 211 resolves to establish an ad hoc group to study machine-readable normative statements and model-driven documentation of standards. The previous work from the ad hoc group on producing documentation from UML models (Resolution 633) shall be taken into consideration. The ISO/TC 211 appoints the HMMG Convenor to lead the ad hoc group. The ad hoc group shall present a report of their findings during the next plenary week at the Resources meeting."_
+_ISO/TC 211 resolves to establish an ad hoc group to study machine-readable normative statements and model-driven documentation of standards. The previous work from the ad hoc group on producing documentation from UML models (Resolution 633) shall be taken into consideration. The ISO/TC 211 appoints the HMMG Convenor to lead the ad hoc group. The ad hoc group shall present a report of their findings during the next plenary week at the Resources meeting._
 
 # Members of AHG 05
 | Role| Appointed by| Country| Salutation| Last name, First name |
@@ -41,5 +41,16 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 | Document monitor| DIN| Germany| Mrs M. Sc.| Pfeifer, Sarah| 
 | Document monitor| JISC| Japan| Mr| Noda, Takaaki| 
 | Technical programme manager| ISO| | Mr.| Dryden, Andrew| 
+
+# Structure of the work
+## Meetings
+## Model development and testing
+## Automated Documentation pilots
+
+# Results
+## Extended model of modular specifications
+## Experiences from automated documentation
+
+# Recomendations to the ISO/TC 211 plenary
 
 
