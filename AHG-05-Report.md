@@ -1,17 +1,25 @@
 ISO/TC 211 Geographic information/Geomatics
-## Ad Hoc Group to develop a structure for machine-readable normative statements and study model-driven documentation of standards
+# ISO/TC 211 Ad Hoc Group 5 Report
 
-### Report to the ISO/TC 211 HMMG  meeting
-Extended report: Knut Jetlund, 2021-11-16
+Draft extended report: Knut Jetlund, 2021-11-16
+
+[TOC]
+
+
+
+------
 
 # Introduction
+
+### Background
+
 This ad hoc group was established by CIB Resolution 2020-05 in June 2020:
 
 _**Ad hoc group on automated documentation**_
 
-_ISO/TC 211 resolves to establish an ad hoc group to study machine-readable normative statements and model-driven documentation of standards. The previous work from the ad hoc group on producing documentation from UML models (Resolution 633) shall be taken into consideration. The ISO/TC 211 appoints the HMMG Convenor to lead the ad hoc group. The ad hoc group shall present a report of their findings during the next plenary week at the Resources meeting._
+_ISO/TC 211 resolves to establish an ad hoc group **to study machine-readable normative statements and model-driven documentation of standards**. The previous work from the ad hoc group on producing documentation from UML models (Resolution 633) shall be taken into consideration. The ISO/TC 211 appoints the HMMG Convenor to lead the ad hoc group. The ad hoc group shall present a report of their findings during the next plenary week at the Resources meeting._
 
-# Members of AHG 05
+### Members of AHG 05
 | Role| Appointed by| Country| Salutation| Last name, First name |
 |------|---------------|--------------|---|-------------------------|
 | Convenor| ISO/TC 211| | Dr| Jetlund, Knut| 
@@ -44,6 +52,8 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 
 
 
+------
+
 # Abbreviations
 
 | Abbreviation | Full name                  |
@@ -54,8 +64,10 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 
 
 
+------
+
 # Meetings
-The work has been based on a series of ten meetings:
+The work in AHG 5 has been based on a discussions in a series of ten meetings:
 | Meeting #| Date | Main topics | Minutes |
 |-----:|--------------:|--------------|------|
 |1|2020-10-27|Experiences and prerequisites for MDD|[20201027 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/1st%20Virtual%2027%20Oct%202020/name.1603812224923)|
@@ -71,67 +83,91 @@ The work has been based on a series of ten meetings:
 
 
 
+------
+
 # Draft conceptual model of a modular specification
 
 ## Model
 
-The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual model for conformance in testing in Annex B of ISO/DIS 19105 (2021).
+### Fundamentals
+
+The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021). 
+
+NOTE: This is a draft model that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
 
 ![Conceptual model of normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Modified%20conceptual%20model%20with%20normative%20statements.png)
 
-## Changes/improvements to the ISO 19105 model:
+Figure 1: Draft conceptual UML model for a modular specification
 
-* Added navigability on associations
-* Added multiplicities on associations
-* Added role names on association ends
-* Moved role names that were placed on the wrong association end
-* Changed role names that were not NCNames
+### Improvements to the ISO 19105 model
 
-## Model elements
+The UML model in ISO 19105 is merely an illustration. In order to prepare the model for model-driven implementation, we made the following improvements:
 
-- Add association from `AbstractTestSuite` to `RequirementsSuite` (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
-- Set multiplicity from `ModularSpecification` to `AbstractTestSuite` = 1 (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
-- Add verbs as association names (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/6)
-- Use nouns as role names (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/6)
-- Remove the `name` attribute - `URI` and `localId` is enough
-- Rename `description` to `text`
-- Remove the attribute `executableExpression`(ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
-- Change the role name subExpression to subStatement (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
-- Definitions for `NormativeStatement` and subclasses must refer to https://www.iso.org/sites/directives/current/part2/index.xhtml#_idTextAnchor026
+* Specified navigability on associations.
+* Specified multiplicities on associations.
+* Defined role names on navigable association ends.
+* Moved role names that were placed on the wrong association end.
+* Changed role names that were not NCNames.
+* Added attributes for identification and test descriptions
 
+### Model elements
 
+#### IdentifiedObject
 
-- Added attribute `standardizationTarget `to `ConformanceClass`
-- Tagged values can only contain 255 characters, which proved to be an issue for requirement texts from ISO 19131. Sparx has a workaround (https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). Another possibility is to use the `Notes` field instead for the `text `attribute. Ref https://github.com/ISO-TC211/AutomatedDocumentation/issues/4
+##### Definition
 
+Abstract class that defines attributes for identifiers, for use in several classes in the model. The classes `ConformanceClass`, `RequirementsClass`, `AbstractTestCase`, `NormativeStatement` and `SpecificationTarget` are all subclasses of `IdentifiedObject`.
 
+###### Properties
 
-- [Stereotype needed for "external specifications"](https://github.com/ISO-TC211/AutomatedDocumentation/issues/5)
-- [Specification target](https://github.com/ISO-TC211/AutomatedDocumentation/issues/6)
-- [Package vs. Class as metaclass](https://github.com/ISO-TC211/AutomatedDocumentation/issues/7)
+- URI (1) : The main identifier of the object. To be defined according to the [ISO/TC 211 URI Structure](https://committee.iso.org/sites/tc211/home/resolutions/isotc-211-good-practices/--structure-of-uris-in-isotc-211.html)
+- name (1..1) : The local name (identifier) within the document. Can be a string (e.g., "multi-curve" or a number). Implemented as the core property `name` in the UML profile.
+- text (0..1) : Description of the object. Implemented as the core property `documentation` (`notes`) in the UML profile.
+
+#### NormativeStatement with subclasses Requirement, Recommendation and Permission
+
+##### Definition
+
+Abstract class which is the superclass for the concrete classes `Requirement`, `Recommendation` and `Permission`. The class is a subtype of `IdentifiedObject`. A normative statement can be a hierarchy of sub statements.
+
+##### Properties
+
+- externalReference (0..*) : Link to an external reference for the normative statement.
+- subStatement (0..*) : Reference to a sub statement for the normative statement.
+
+#### SpecificationTarget
+
+The specification target  for a requirement class.
+
+#### ExternalSpecification
+
+An external specification that a requirements class depends on.
 
 
 
 ## Implementation
 
-Note: The model is a conceptual model that may be implemented in several technologies.
+### Technologies
 
-- UML Profile according to the conceptual model - [Example](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual model/ExampleImplementation.png). Other implementations possible.
-- Some questions raised whether UML is fit for writing requirements.
-- Arguments for requirements in UML: Model documentation with requirements. Structure. Relation to classes.
+The conceptual model may be implemented in several technologies. We tested a UML profile and an OWL Ontology in our work. 
 
-### Discussion on suitable tools: UML, OWL/RDF, other?
+A challenge for the use of the conceptual model may be how to get the Project Teams to develop modular specifications according to the model. Enterprise Architect and the UML profile has a user thershold, and so do tools for writing RDF according to the OWL Ontology. The suggested approach from the ad hoc group is that for now, we follow the UML profile approach, where the modular specification can be described together with the conceptual model of the specification in question. An RDF representation according to the OWL Ontology may be exported for further use. However, a specification described directly in RDF may be a better option in the future, depending on the modelling approach to be used in general.
 
-A challenge for the implementation of the conceptual model may be how to get the Project Teams to develop modular specifications according to the model. EA and the UML profile has a user thershold, and so do tools for writing RDF. The suggested approach from this group is to follow the UML approach, and rather export to RDF for further use. A template of a modular specification in EA may be useful. Besides, export and import to and from spreadsheets etc may be useful for the project teams, for maintaining content.
+For practical use, a template of a modular specification in EA may be useful. Besides, export and import to and from spreadsheets etc may be useful for the project teams, for maintaining content.
 
 ### UML Profile
 
 Implementation as a UML Profile has the advantage that conformance and normative statements can be modelled and maintained together with the main model for the specification. 
+
+In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, and implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
+
+Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a workaround (https://www.sparxsystems.com/enterprise _architect_user_guide/15.2/automation/taggedvalue.html). A better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
+
 ![UML Profile for normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
 #### Example specification based on the UML Profile
 
-![Example specifiaction](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
+![Example specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
 
 ![Example Conformance test](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ExampleConformance.png)
 
@@ -152,6 +188,10 @@ Several solutions are possible.
 - Individual TS/TR/IS
 - **Arguments for some kind of standardization**: The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, national specifications. This model will be very useful as input for ISO SMART — there is going to be a new ISO SMART Steering Group at the ISO Council.
 - **Conclusion**: No clear conclusion was reached. A most likely approach would be to suggest a NWIP for a TR/TS. But we will wait and gain some experiences with the model first.
+
+
+
+------
 
 # Sources and processing for MDD
 
@@ -310,6 +350,8 @@ See also opportunities in EA for linking to written text: https://github.com/org
 
 
 
+------
+
 # MDD Pilots and experiences
 
 Ronald Tse presented the latest version of the tools for deriving documentation, with ISO 19170-1 and CityGML as examples. Some issues:
@@ -324,6 +366,8 @@ Ronald Tse presented status and experiences from the work on automated documenta
 We also see that in some cases, documenting requirements in the notes field in a UML model is not sufficient, as discussed in issue [#8](https://github.com/ISO-TC211/AutomatedDocumentation/issues/8). A possible approach is to provide links to an extended description.
 
 
+
+------
 
 # Recomendations to the ISO/TC 211 plenary
 
