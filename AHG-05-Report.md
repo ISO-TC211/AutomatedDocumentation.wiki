@@ -163,21 +163,43 @@ In our implementation, all UML classes from the conceptual model are implemented
 
 Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a workaround (https://www.sparxsystems.com/enterprise _architect_user_guide/15.2/automation/taggedvalue.html). A better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
 
-![UML Profile for normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
+![UML Profile for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
-#### Example specification based on the UML Profile
+Figure 2: Draft UML Profile implementation of the conceptual model
 
 ![Example specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
 
+Figure 3: Example specification based on the UML Profile. NOTE: This is based on the first edition, with implementation as UML Packages
+
 ![Example Conformance test](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ExampleConformance.png)
+
+Figure 4: Example test case based on the UML Profile. 
+
+
 
 ### XML
 
 An implementation in XML Schema can easily be derived from the conceptual model and may be used for implementation in XML files.
 
+
+
 ### OWL
 
-An implementation as OWL Ontology can easily be derived from the conceptual model and may be used for implementation in RDF files.
+An implementation as OWL Ontology can be derived from the conceptual model and may be used for implementation in RDF files. Some manual preparation may be needed. 
+
+![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Ontology.png)
+
+Figure 5: Example OWL ontology representation of the conceptual model
+
+![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/RDF_Example_RC.png)
+
+Figure 6: Example RDF implementation of the requirements class `content` in ISO 19131.
+
+![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/RDF_Example_Rq.png)
+
+Figure 6: Example RDF implementation of the requirements `extent` in ISO 19131.
+
+
 
 ## What kind of formalization should this model have?
 
