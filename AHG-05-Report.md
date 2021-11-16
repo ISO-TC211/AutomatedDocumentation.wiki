@@ -44,6 +44,23 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 
 # Structure of the work
 ## Meetings
+The work has been based on a series of ten meetings:
+| Meeting #| Date | Subjects |
+|------|---------------|--------------|
+|1|||
+|2|||
+|3|||
+|4|||
+|5|||
+|6|||
+|7|||
+|8|||
+|9|||
+|10|||
+
+
+
+
 ## Model development and testing
 ## Automated Documentation pilots
 
