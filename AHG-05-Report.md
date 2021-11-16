@@ -45,18 +45,18 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 # Structure of the work
 ## Meetings
 The work has been based on a series of ten meetings:
-| Meeting #| Date | Subjects |
-|------|---------------|--------------|
-|1|||
-|2|||
-|3|||
-|4|||
-|5|||
-|6|||
-|7|||
-|8|||
-|9|||
-|10|||
+| Meeting #| Date | Main topics | Minutes |
+|------|---------------|--------------|------|
+|1|2020-10-27|Experiences and prerequisites for MDD|[20201027 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/1st%20Virtual%2027%20Oct%202020/name.1603812224923)|
+|2|2020-12-16|Sources and processing for MDD|[20201216 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/2nd%20Virtual%2016%20Dec%202020/Meeting%20%232%2C%202020%2012%2016)|
+|3|2021-01-13|Sources and processing for MDD|[20210113 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/3rd%20Virtual%2013%20Jan%202021/name.1610546427930)|
+|4|2021-02-23|Sources and processing for MDD <br> Model for normative statements|[20210223 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/4th%20Virtual%2023%20Feb%202021/name.1614090097912)|
+|5|2021-03-16|Conceptual model of normative statements|[20210316 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/5th%20Virtual%2016%20Mar%202021/name)|
+|6|2021-04-23|Conceptual model of normative statements|[20210423 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/6th%20Virtual%2023%20Apr%202021/name.1619181223896)|
+|7|2021-05-20|Conceptual model of normative statements|[20210520 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/7th%20Virtual%2020%20May%202021/name.1621581659034)|
+|8|2021-09-30|The conceptual model of a modular specification <br> Examples of MDD|[20210930 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/8th%20Virtual%2030%20Sep%202021/name)|
+|9|2021-10-28|Towards a TC211 good practice on document style |[20210028 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/9th%20Virtual%2028%20Oct%202021/name.1635431379157)|
+|10|2021-11-25|AHG Report|[20211125 Minutes]()|
 
 
 
