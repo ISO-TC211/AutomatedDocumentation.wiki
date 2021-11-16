@@ -1,8 +1,8 @@
 ISO/TC 211 Geographic information/Geomatics
 ## Ad Hoc Group to develop a structure for machine-readable normative statements and study model-driven documentation of standards
 
-### Report to the ISO/TC 211 Plenary
-Initial outline, Knut Jetlund, 26th Octorber 2021
+### Report to the ISO/TC 211 HMMG  meeting
+Extended report: Knut Jetlund, 2021-11-16
 
 # Introduction
 This ad hoc group was established by CIB Resolution 2020-05 in June 2020:
@@ -42,32 +42,291 @@ _ISO/TC 211 resolves to establish an ad hoc group to study machine-readable norm
 | Document monitor| JISC| Japan| Mr| Noda, Takaaki| 
 | Technical programme manager| ISO| | Mr.| Dryden, Andrew| 
 
-# Structure of the work
-## Meetings
+
+
+# Abbreviations
+
+| Abbreviation | Full name                  |
+| ------------ | -------------------------- |
+| MDD          | Model-driven documentation |
+| MDA          | Model-driven architecture  |
+|              |                            |
+
+
+
+# Meetings
 The work has been based on a series of ten meetings:
 | Meeting #| Date | Main topics | Minutes |
-|------|---------------|--------------|------|
+|-----:|--------------:|--------------|------|
 |1|2020-10-27|Experiences and prerequisites for MDD|[20201027 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/1st%20Virtual%2027%20Oct%202020/name.1603812224923)|
 |2|2020-12-16|Sources and processing for MDD|[20201216 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/2nd%20Virtual%2016%20Dec%202020/Meeting%20%232%2C%202020%2012%2016)|
 |3|2021-01-13|Sources and processing for MDD|[20210113 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/3rd%20Virtual%2013%20Jan%202021/name.1610546427930)|
-|4|2021-02-23|Sources and processing for MDD <br> Model for normative statements|[20210223 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/4th%20Virtual%2023%20Feb%202021/name.1614090097912)|
+|4|2021-02-23|Sources and processing for MDD<br />Model for normative statements|[20210223 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/4th%20Virtual%2023%20Feb%202021/name.1614090097912)|
 |5|2021-03-16|Conceptual model of normative statements|[20210316 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/5th%20Virtual%2016%20Mar%202021/name)|
 |6|2021-04-23|Conceptual model of normative statements|[20210423 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/6th%20Virtual%2023%20Apr%202021/name.1619181223896)|
 |7|2021-05-20|Conceptual model of normative statements|[20210520 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/7th%20Virtual%2020%20May%202021/name.1621581659034)|
-|8|2021-09-30|The conceptual model of a modular specification <br> Examples of MDD|[20210930 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/8th%20Virtual%2030%20Sep%202021/name)|
+|8|2021-09-30|The conceptual model of a modular specification<br />Examples of MDD|[20210930 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/8th%20Virtual%2030%20Sep%202021/name)|
 |9|2021-10-28|Towards a TC211 good practice on document style |[20210028 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/9th%20Virtual%2028%20Oct%202021/name.1635431379157)|
 |10|2021-11-25|AHG Report|[20211125 Minutes]()|
 
 
 
+# Draft conceptual model of a modular specification
 
-## Model development and testing
-## Automated Documentation pilots
+## Model
 
-# Results
-## Extended model of modular specifications
-## Experiences from automated documentation
+The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual model for conformance in testing in Annex B of ISO/DIS 19105 (2021).
+
+![Conceptual model of normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Modified%20conceptual%20model%20with%20normative%20statements.png)
+
+## Changes/improvements to the ISO 19105 model:
+
+* Added navigability on associations
+* Added multiplicities on associations
+* Added role names on association ends
+* Moved role names that were placed on the wrong association end
+* Changed role names that were not NCNames
+
+## Model elements
+
+- Add association from `AbstractTestSuite` to `RequirementsSuite` (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
+- Set multiplicity from `ModularSpecification` to `AbstractTestSuite` = 1 (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
+- Add verbs as association names (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/6)
+- Use nouns as role names (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/6)
+- Remove the `name` attribute - `URI` and `localId` is enough
+- Rename `description` to `text`
+- Remove the attribute `executableExpression`(ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
+- Change the role name subExpression to subStatement (ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/11/comments/7)
+- Definitions for `NormativeStatement` and subclasses must refer to https://www.iso.org/sites/directives/current/part2/index.xhtml#_idTextAnchor026
+
+
+
+- Added attribute `standardizationTarget `to `ConformanceClass`
+- Tagged values can only contain 255 characters, which proved to be an issue for requirement texts from ISO 19131. Sparx has a workaround (https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). Another possibility is to use the `Notes` field instead for the `text `attribute. Ref https://github.com/ISO-TC211/AutomatedDocumentation/issues/4
+
+
+
+- [Stereotype needed for "external specifications"](https://github.com/ISO-TC211/AutomatedDocumentation/issues/5)
+- [Specification target](https://github.com/ISO-TC211/AutomatedDocumentation/issues/6)
+- [Package vs. Class as metaclass](https://github.com/ISO-TC211/AutomatedDocumentation/issues/7)
+
+
+
+## Implementation
+
+Note: The model is a conceptual model that may be implemented in several technologies.
+
+- UML Profile according to the conceptual model - [Example](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual model/ExampleImplementation.png). Other implementations possible.
+- Some questions raised whether UML is fit for writing requirements.
+- Arguments for requirements in UML: Model documentation with requirements. Structure. Relation to classes.
+
+### Discussion on suitable tools: UML, OWL/RDF, other?
+
+A challenge for the implementation of the conceptual model may be how to get the Project Teams to develop modular specifications according to the model. EA and the UML profile has a user thershold, and so do tools for writing RDF. The suggested approach from this group is to follow the UML approach, and rather export to RDF for further use. A template of a modular specification in EA may be useful. Besides, export and import to and from spreadsheets etc may be useful for the project teams, for maintaining content.
+
+### UML Profile
+
+Implementation as a UML Profile has the advantage that conformance and normative statements can be modelled and maintained together with the main model for the specification. 
+![UML Profile for normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
+
+#### Example specification based on the UML Profile
+
+![Example specifiaction](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
+
+![Example Conformance test](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ExampleConformance.png)
+
+### XML
+
+An implementation in XML Schema can easily be derived from the conceptual model and may be used for implementation in XML files.
+
+### OWL
+
+An implementation as OWL Ontology can easily be derived from the conceptual model and may be used for implementation in RDF files.
+
+## What kind of formalization should this model have?
+
+Several solutions are possible.
+
+- No standardization, only an internal document
+- Addendum to ISO 19105
+- Individual TS/TR/IS
+- **Arguments for some kind of standardization**: The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, national specifications. This model will be very useful as input for ISO SMART — there is going to be a new ISO SMART Steering Group at the ISO Council.
+- **Conclusion**: No clear conclusion was reached. A most likely approach would be to suggest a NWIP for a TR/TS. But we will wait and gain some experiences with the model first.
+
+# Sources and processing for MDD
+
+## Overview
+
+|Documentation part|UML (EA Documentation templates, ShapeChange, Derive from XMI ...)|Written text (MS Word, AsciiDoc etc)|Other|
+|---------------------------------------------|---------------------------------------------|---------------------------------------------|----|
+|[Normative references](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-references)|A list of normative references based on dependencies in the UML model can be exported from EA.|Manual editing may be required in addition. Some standards have normative references that cannot be expressed in UML.|
+|[Terms and definitions](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#terms-and-definitions)||Written text with new defintitions|Existing definitions could possibly be exported from Geolexica|
+|[Conformance](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition||
+|[Model documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#model-documentation)|Derived from UML |May need manual editing for combining with supporting documentation|
+|[Normative statements](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-statements)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition for combining with model documentation and supporting documentation|
+|[Supporting documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#supporting-documentation)||May need to be combined with derived documentation|
+|[Abstract test suite](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition|
+
+## Towards a TC211 good practice on document style [#9](https://github.com/ISO-TC211/AutomatedDocumentation/discussions/9)
+
+There was consensus in the group on these conclusions:
+
+- URIs should be complete, not fragments.
+- URIs should be resolvable URLs.
+- URIs should lead to an address where the requirement is described. For example, for automated conformance testing: An error message could link to the requirement for further explanation.
+- We believe that with an MA for resources, the requirements can be handled as suggested above.
+
+Furthermore,
+
+- Internal numbers can be added in addition to the URIs, but the URIs are mandatory and will be used for reference.
+- Write the whole word "Requirement" or "Recommendation" in documents, not abbreviations.
+- The word "Shall" must not be used outside of requirements. Except for the data dictionary, but then in constraints that are also specified as requirements.
+- Each identified requirement should have one specified requirement. Several parts can be handled as linked requirements.
+- There is a need for some way of separating the requirement text from the rest of the document.
+
+## General remarks
+
+Much information can be stored and derived from Enterprise Architect. However, three matters are important:
+
+* We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
+* There needs to be a balance between the effort put into automated documentation and the output achieved. If it gets too complex to derive some part of the documentation, it may not be worth doing it automatically. 
+* Automatization that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
+* Early involvement with project teams is essential for implementation of MDD as a way of working. Showing the efforts and requirements.
+* TODO: Describe the model requirements and the documentation process. Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx based on findings from this group. Github only, not Word document.
+
+***
+
+## Normative references
+
+The clause on normative references contains a formatted list of standards that the document in question have a normative reference to. 
+
+### Source and processing
+
+* A list of normative references based on dependencies in the UML model can be exported from EA. As a script that summarizes per main standards package in the HM, as an EA report, or Metanorma could extract the information from the UML model. 
+* Manual editing will be required in addition. Some standards have normative references that cannot be expressed in UML.
+
+CityGML: Written manually
+
+### TODOs
+
+* Develop scripts for documenting references in the HM
+
+***
+
+## Terms and definitions
+
+The clause on terms and definitions contains a formatted list of terms that are relevant for the document in question. The terms can be defined in the official ISO/TC 211 Term repository (MLGT), in other sources, or defined by the document in question. 
+
+### Source and processing
+
+Could the list of existing terms relevant for a specific standard be generated automatically? Based on an analysis of the terms used in the document.
+TMG/Ribose plan to implement a vocabulary service for Geolexica that may be used. 
+
+CityGML: Written manually
+
+***
+
+## Conformance and abstract test suite
+
+The clauses on conformance and abstract test suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between conformance and normative statements. 
+
+### Source and processing
+
+* Could possibly be described as instances of the ISO 19105 Conceptual model, in XML or in UML Instance diagrams.  
+  Note: there are significant differences between the form of requirements and conformance classes from standard to standard. Not everything can be related to the UML model. 
+* Another option could be Requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
+  (Not part of the UML metamodel)
+* CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
+
+### Questions
+
+How should conformance classes and tests be prepared? 
+
+* CityGML has used AsciiDoc templates: https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML/Templates
+* Other options: XML according to the model for normative statements
+
+**We cannot expect everyone to know XML or AsciiDoc editing**
+
+***
+
+***
+
+## Normative statements
+
+Need to develop a conceptual model for requirements, recommendations, permissions. Ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5
+
+The terminology in the model needs to be according to the ISO terminology. The OGC model differs from the ISO terminology.
+
+### Questions/discussions: 
+
+* How to prepare the statements according to the model? Cannot expect everyone to know XML editing. Ref https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes/_edit#questions
+* Instances of the conceptual model, implemented in XML or in UML Instance diagrams?
+* Could be modelled as requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
+  (Not part of the UML metamodel)
+* Modelled as classes according to a UML Profile with stereotypes for requirements class, normative statements etc..., ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5/comments/13 
+* How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
+
+### TODOs
+
+* Develop the conceptual model
+
+## Model documentation
+
+The model documentation is the main outcome of the UML model, with two main parts:
+
+* Summary tables
+* Data dictionary
+
+### Source and processing
+
+The source is the UML model. 
+The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. Further processing in Metanorma, Word, AsciiDoc
+
+CityGML: Exported with EA templates (RTF) + copy-paste into the main document. Worked fine. Not direct links as illustrated for Metanorma in https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Documentation%20tools/20200820-iso-tc211-model-based-authoring.pdf?
+
+* CityGML EA Template for summary tables: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/Summary-Tables.xml
+* CityGML EA Template for data dictionary: https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Examples/CityGML/CityGML-Data-Dictionary.xml
+
+Other solutions: 
+
+* ShapeChange (similar result as with EA Templates): https://miro.com/app/board/o9J_lSmkPKs=/
+* Metanorma, accessing XMI files: https://user-images.githubusercontent.com/11865/108844260-d59b1280-7616-11eb-9b01-c1c106354e3d.png
+* EA and ShapeChange approaches from the previous AdHoc Group: https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels
+
+TODO: Ribose will test Metanorma for deriving the CityGML documentation, and compare with the current documentation.
+
+#### Questions 
+
+* How to combine with written text? CityGML: Copy-paste. Save as AsciiDoc for inclusion in the final document. 
+* Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
+
+
+***
+
+### Supporting documentation
+
+Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. Written in AsciiDoc, Word or other tools and combined with the derived model documentation.
+See also opportunities in EA for linking to written text: https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/7/comments/2
+
+
+
+# MDD Pilots and experiences
+
+Ronald Tse presented the latest version of the tools for deriving documentation, with ISO 19170-1 and CityGML as examples. Some issues:
+
+- Some challenges with file formats for diagrams. NOTE: ISO CS prefer separate EMF files, for translation. They accept PNG for UML diagrams, as we do not want them to be able to perform changes that may break the model. We have a good relation to ISO CS on this issue.
+- Should the model-derived content in standards documents be purely machine-written, or can some content in between be manually written? This group suggest that manually written content should be avoided for the clauses in question.
+- Structure of the tables for representing classes, attributes and associations: ISO/TC 211 standard have used many different layouts for those tables. We suggest to have only one layout, which can be derived from the UML model.
+- For ISO 19170-1, each subpackage becomes a main clause in the document (6, 7, 8). For other standards, it may be better with only one main clause for the model documentation, with subclauses (6.1, 6.2, 6.3 ...). This can be configured.
+
+Ronald Tse presented status and experiences from the work on automated documentation for OGC specifications and ISO standards. The final documentation of CityGML 3.0 was produced in a one-step process. Some experiences from CityGML and ISO 19170-1 should be taken into consideration as best practices, concerning how to structure the model for best possible automated documentation. The ISO online authoring tool will be tested in the ISO 19103 revision project. For the automated documentation process, we will need functionality for importing documents into the authoring tool. Metanorma supports the XML format that is used.
+
+We also see that in some cases, documenting requirements in the notes field in a UML model is not sufficient, as discussed in issue [#8](https://github.com/ISO-TC211/AutomatedDocumentation/issues/8). A possible approach is to provide links to an extended description.
+
+
 
 # Recomendations to the ISO/TC 211 plenary
 
-
+- Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) based on findings from this group. Github only, not Word document.
+- Recommend the use of MDD for ISO/TC 211 standards
+- NWIP for a conceptual model for normative statements
