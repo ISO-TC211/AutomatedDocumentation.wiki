@@ -9,9 +9,21 @@ Draft extended report: Knut Jetlund, 2021-11-16
 
 ------
 
+# Abbreviations
+
+| Abbreviation | Full name                  |
+| ------------ | -------------------------- |
+| MDD          | Model-driven documentation |
+| MDA          | Model-driven architecture  |
+| UML          | Unified Modelling Language |
+
+
+
+------
+
 # Introduction
 
-### Background
+## Background
 
 This ad hoc group was established by CIB Resolution 2020-05 in June 2020:
 
@@ -19,7 +31,7 @@ _**Ad hoc group on automated documentation**_
 
 _ISO/TC 211 resolves to establish an ad hoc group **to study machine-readable normative statements and model-driven documentation of standards**. The previous work from the ad hoc group on producing documentation from UML models (Resolution 633) shall be taken into consideration. The ISO/TC 211 appoints the HMMG Convenor to lead the ad hoc group. The ad hoc group shall present a report of their findings during the next plenary week at the Resources meeting._
 
-### Members of AHG 05
+## Members of AHG 05
 | Role| Appointed by| Country| Salutation| Last name, First name |
 |------|---------------|--------------|---|-------------------------|
 | Convenor| ISO/TC 211| | Dr| Jetlund, Knut| 
@@ -54,19 +66,7 @@ _ISO/TC 211 resolves to establish an ad hoc group **to study machine-readable no
 
 ------
 
-# Abbreviations
-
-| Abbreviation | Full name                  |
-| ------------ | -------------------------- |
-| MDD          | Model-driven documentation |
-| MDA          | Model-driven architecture  |
-|              |                            |
-
-
-
-------
-
-# Meetings
+## Meetings
 The work in AHG 5 has been based on a discussions in a series of ten meetings:
 | Meeting #| Date | Main topics | Minutes |
 |-----:|--------------:|--------------|------|
@@ -101,14 +101,14 @@ Figure 1: Draft conceptual UML model for a modular specification
 
 ### Improvements to the ISO 19105 model
 
-The UML model in ISO 19105 is merely an illustration. In order to prepare the model for model-driven implementation, we made the following improvements:
+The UML model in ISO 19105 is merely an illustration of the concepts in a modular specification. In order to prepare the model for implementation and MDD, we made the following improvements:
 
 * Specified navigability on associations.
-* Specified multiplicities on associations.
-* Defined role names on navigable association ends.
-* Moved role names that were placed on the wrong association end.
+* Specified multiplicities on association ends.
+* Defined role names for navigable association ends.
+* Moved role names that were placed at the wrong association end.
 * Changed role names that were not NCNames.
-* Added attributes for identification and test descriptions
+* Added attributes for identification and test descriptions.
 
 ### Model elements
 
@@ -121,7 +121,7 @@ Abstract class that defines attributes for identifiers, for use in several class
 ###### Properties
 
 - URI (1) : The main identifier of the object. To be defined according to the [ISO/TC 211 URI Structure](https://committee.iso.org/sites/tc211/home/resolutions/isotc-211-good-practices/--structure-of-uris-in-isotc-211.html)
-- name (1..1) : The local name (identifier) within the document. Can be a string (e.g., "multi-curve" or a number). Implemented as the core property `name` in the UML profile.
+- name (1..1) : The local name (identifier) within the document. Can be a string (e.g., "multi-curve") or a number (Requirement 1). Implemented as the core property `name` in the UML profile.
 - text (0..1) : Description of the object. Implemented as the core property `documentation` (`notes`) in the UML profile.
 
 #### NormativeStatement with subclasses Requirement, Recommendation and Permission
@@ -151,29 +151,35 @@ An external specification that a requirements class depends on.
 
 The conceptual model may be implemented in several technologies. We tested a UML profile and an OWL Ontology in our work. 
 
-A challenge for the use of the conceptual model may be how to get the Project Teams to develop modular specifications according to the model. Enterprise Architect and the UML profile has a user thershold, and so do tools for writing RDF according to the OWL Ontology. The suggested approach from the ad hoc group is that for now, we follow the UML profile approach, where the modular specification can be described together with the conceptual model of the specification in question. An RDF representation according to the OWL Ontology may be exported for further use. However, a specification described directly in RDF may be a better option in the future, depending on the modelling approach to be used in general.
+A challenge for the practical use of the conceptual model may be how to get Project Teams to develop modular specifications as implementations of the model. Enterprise Architect and the UML profile has a user thershold, and so do tools for writing RDF according to the OWL Ontology. The suggested approach from the ad hoc group is that for now, we follow the UML profile approach, where the modular specification can be described together with the conceptual model of the specification in question. An RDF representation according to the OWL Ontology may be exported for further use. However, a specification described directly in RDF may be a better option in the future, depending on the modelling approach ISO/TC 211 will select to follow in general.
 
-For practical use, a template of a modular specification in EA may be useful. Besides, export and import to and from spreadsheets etc may be useful for the project teams, for maintaining content.
+A template of a modular specification in EA may be useful for Project Teams. Besides, export and import to and from spreadsheets etc may also be useful for maintaining content.
 
 ### UML Profile
 
-Implementation as a UML Profile has the advantage that conformance and normative statements can be modelled and maintained together with the main model for the specification. 
+Implementation as a UML Profile has the advantage that conformance tests and normative statements can be modelled and maintained together with the main model for the specification. 
 
-In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, and implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
+In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, an implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
 
-Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a workaround (https://www.sparxsystems.com/enterprise _architect_user_guide/15.2/automation/taggedvalue.html). A better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
+Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise _architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
 
 ![UML Profile for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
-Figure 2: Draft UML Profile implementation of the conceptual model
+Figure 2: Draft UML Profile implementation of the conceptual model.
+
+
 
 ![Example specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
 
-Figure 3: Example specification based on the UML Profile. NOTE: This is based on the first edition, with implementation as UML Packages
+Figure 3: Example specification based on the UML Profile. NOTE: This is based on the first edition, with implementation as UML Packages.
+
+
 
 ![Example Conformance test](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ExampleConformance.png)
 
 Figure 4: Example test case based on the UML Profile. 
+
+
 
 
 
@@ -189,11 +195,15 @@ An implementation as OWL Ontology can be derived from the conceptual model and m
 
 ![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Ontology.png)
 
-Figure 5: Example OWL ontology representation of the conceptual model
+Figure 5: Example OWL ontology representation of the conceptual model.
+
+
 
 ![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/RDF_Example_RC.png)
 
 Figure 6: Example RDF implementation of the requirements class `content` in ISO 19131.
+
+
 
 ![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/RDF_Example_Rq.png)
 
@@ -201,15 +211,27 @@ Figure 6: Example RDF implementation of the requirements `extent` in ISO 19131.
 
 
 
+
+
 ## What kind of formalization should this model have?
+
+### Possible formalizations:
 
 Several solutions are possible.
 
-- No standardization, only an internal document
-- Addendum to ISO 19105
-- Individual TS/TR/IS
-- **Arguments for some kind of standardization**: The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, national specifications. This model will be very useful as input for ISO SMART — there is going to be a new ISO SMART Steering Group at the ISO Council.
-- **Conclusion**: No clear conclusion was reached. A most likely approach would be to suggest a NWIP for a TR/TS. But we will wait and gain some experiences with the model first.
+No standardization, only an internal document
+
+Addendum to ISO 19105
+
+Individual TS/TR/IS
+
+### Arguments for some kind of standardization
+
+The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, national specifications. This model will be very useful as input for ISO SMART — there is going to be a new ISO SMART Steering Group at the ISO Council.
+
+### Conclusion
+
+No clear conclusion was reached. A most likely approach would be to suggest a NWIP for a TR/TS. But we will wait and gain some experiences with the model first.
 
 
 
