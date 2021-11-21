@@ -1,7 +1,7 @@
 ISO/TC 211 Geographic information/Geomatics
 # ISO/TC 211 Ad Hoc Group 5 Report
 
-Draft extended report: Knut Jetlund, 2021-11-16
+Draft extended report: Knut Jetlund, 2021-11-21
 
 [TOC]
 
@@ -161,7 +161,7 @@ Implementation as a UML Profile has the advantage that conformance tests and nor
 
 In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, an implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
 
-Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise _architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
+Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
 
 ![UML Profile for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
@@ -213,25 +213,26 @@ Figure 6: Example RDF implementation of the requirements `extent` in ISO 19131.
 
 
 
-## What kind of formalization should this model have?
+## Formalization of the model
 
-### Possible formalizations:
+### Possible formalizations
 
-Several solutions are possible.
+The conceptual models presented in this report is a draft model, discussed an tested briefly in the ad hoc group. The model should be further developed and tested, and then formalized for further use. There are several possible solutions for a formalization, and we consider three of these to be the most probable:
 
-No standardization, only an internal document
+- Internal ISO/TC 211 document without any formal standardization.
 
-Addendum to ISO 19105
+- Addendum to, or revision of ISO 19105.
 
-Individual TS/TR/IS
+- Individual standardization project, as Technical Specification, Technical Report or International Standard.
+
 
 ### Arguments for some kind of standardization
 
-The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, national specifications. This model will be very useful as input for ISO SMART — there is going to be a new ISO SMART Steering Group at the ISO Council.
+The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, in national specifications. 
 
 ### Conclusion
 
-No clear conclusion was reached. A most likely approach would be to suggest a NWIP for a TR/TS. But we will wait and gain some experiences with the model first.
+No clear conclusion was reached, but the most likely approach would be to suggest a NWIP for a TR/TS. However, we recommend to gain some experiences with implementations of the draft model first.
 
 
 
