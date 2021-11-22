@@ -13,6 +13,7 @@ Draft extended report: Knut Jetlund, 2021-11-21
 
 | Abbreviation | Full name                  |
 | ------------ | -------------------------- |
+| EA           | Enterprise Architect       |
 | MDD          | Model-driven documentation |
 | MDA          | Model-driven architecture  |
 | UML          | Unified Modelling Language |
@@ -120,9 +121,15 @@ Abstract class that defines attributes for identifiers, for use in several class
 
 ###### Properties
 
-- URI (1) : The main identifier of the object. To be defined according to the [ISO/TC 211 URI Structure](https://committee.iso.org/sites/tc211/home/resolutions/isotc-211-good-practices/--structure-of-uris-in-isotc-211.html)
-- name (1..1) : The local name (identifier) within the document. Can be a string (e.g., "multi-curve") or a number (Requirement 1). Implemented as the core property `name` in the UML profile.
-- text (0..1) : Description of the object. Implemented as the core property `documentation` (`notes`) in the UML profile.
+- **URI (1..1)** : The main identifier of the object. To be defined according to the [ISO/TC 211 URI Structure](https://committee.iso.org/sites/tc211/home/resolutions/isotc-211-good-practices/--structure-of-uris-in-isotc-211.html). 
+
+- **name (1..1)** : The local name (identifier) within the document. Can be a string (e.g., "multi-curve") or a number (Requirement 1). If used, prefixes that represents the type of IdentifiedObject should be written as whole words (for example, "Requirement 1", not "Req 1"). 
+
+An alternative and more descriptive name of this property could be `localId`. However, we recommend the `name`, for direct implementation as the core property `name` in the UML profile.
+
+- **text (0..1)** : Description of the IdentifiedObject. 
+
+The `text`property is implemented as the core property `documentation` (`notes` in the EA user interface) in the UML profile.
 
 #### NormativeStatement with subclasses Requirement, Recommendation and Permission
 
@@ -151,7 +158,7 @@ An external specification that a requirements class depends on.
 
 The conceptual model may be implemented in several technologies. We tested a UML profile and an OWL Ontology in our work. 
 
-A challenge for the practical use of the conceptual model may be how to get Project Teams to develop modular specifications as implementations of the model. Enterprise Architect and the UML profile has a user thershold, and so do tools for writing RDF according to the OWL Ontology. The suggested approach from the ad hoc group is that for now, we follow the UML profile approach, where the modular specification can be described together with the conceptual model of the specification in question. An RDF representation according to the OWL Ontology may be exported for further use. However, a specification described directly in RDF may be a better option in the future, depending on the modelling approach ISO/TC 211 will select to follow in general.
+A challenge for the practical use of the conceptual model may be how to get Project Teams to develop modular specifications as implementations of the model. EA and the UML profile has a user thershold, and so do tools for writing RDF according to the OWL Ontology. The suggested approach from the ad hoc group is that for now, we follow the UML profile approach, where the modular specification can be described together with the conceptual model of the specification in question. An RDF representation according to the OWL Ontology may be exported for further use. However, a specification described directly in RDF may be a better option in the future, depending on the modelling approach ISO/TC 211 will select to follow in general.
 
 A template of a modular specification in EA may be useful for Project Teams. Besides, export and import to and from spreadsheets etc may also be useful for maintaining content.
 
@@ -161,7 +168,7 @@ Implementation as a UML Profile has the advantage that conformance tests and nor
 
 In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, an implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
 
-Tagged values in Enterprise Architect can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
+Tagged values in EA can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
 
 ![UML Profile for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
@@ -207,7 +214,7 @@ Figure 6: Example RDF implementation of the requirements class `content` in ISO 
 
 ![OWL Ontology for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/RDF_Example_Rq.png)
 
-Figure 6: Example RDF implementation of the requirements `extent` in ISO 19131.
+Figure 7: Example RDF implementation of the requirements `extent` in ISO 19131.
 
 
 
@@ -217,7 +224,7 @@ Figure 6: Example RDF implementation of the requirements `extent` in ISO 19131.
 
 ### Possible formalizations
 
-The conceptual models presented in this report is a draft model, discussed an tested briefly in the ad hoc group. The model should be further developed and tested, and then formalized for further use. There are several possible solutions for a formalization, and we consider three of these to be the most probable:
+The conceptual models presented in this report is a draft model, discussed and tested briefly in the ad hoc group. The model should be further developed and tested, and then formalized for further use. There are several possible solutions for a formalization, and we consider three of these to be the most probable:
 
 - Internal ISO/TC 211 document without any formal standardization.
 
@@ -242,44 +249,46 @@ No clear conclusion was reached, but the most likely approach would be to sugges
 
 ## Overview
 
-|Documentation part|UML (EA Documentation templates, ShapeChange, Derive from XMI ...)|Written text (MS Word, AsciiDoc etc)|Other|
+We have discussed sources and possible processing for MDD for different parts of the standards documents. These are listed in Table 1, and further discussed in the subsequent sections. 
+
+|Documentation part|Possible derivation from a UML model|Written text (MS Word, AsciiDoc etc)|Other sources|
 |---------------------------------------------|---------------------------------------------|---------------------------------------------|----|
-|[Normative references](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-references)|A list of normative references based on dependencies in the UML model can be exported from EA.|Manual editing may be required in addition. Some standards have normative references that cannot be expressed in UML.|
-|[Terms and definitions](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#terms-and-definitions)||Written text with new defintitions|Existing definitions could possibly be exported from Geolexica|
-|[Conformance](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition||
-|[Model documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#model-documentation)|Derived from UML |May need manual editing for combining with supporting documentation|
-|[Normative statements](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#normative-statements)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition for combining with model documentation and supporting documentation|
-|[Supporting documentation](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#supporting-documentation)||May need to be combined with derived documentation|
-|[Abstract test suite](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition|
+|Normative references|A list of normative references can be dervied from dependencies in the UML model.|Manual editing may be required in addition. Some standards have normative references that cannot be expressed in UML.||
+|Terms and definitions||.Written text with new defintitions|Existing definitions could possibly be exported from Geolexica|
+|Conformance|Can be modelled in UML with the draft conceptual model.|Some manual editing may be required in addition.||
+|Model documentation|The complete documentation should be derived from UML, including all definitions. |May need some manual editing for combining with supporting documentation.||
+|Normative statements|Can be modelled in UML with the draft conceptual model.|Manual editing may be required in addition for combining with model documentation and supporting documentation.||
+|Supporting documentation||May need to be combined with derived documentation.||
+|Abstract test suite|Can be modelled in UML with the draft conceptual model.|Manual editing may be required in addition.||
 
-## Towards a TC211 good practice on document style [#9](https://github.com/ISO-TC211/AutomatedDocumentation/discussions/9)
+Table 1: Overview of sources and processing for MDD.
 
-There was consensus in the group on these conclusions:
 
-- URIs should be complete, not fragments.
-- URIs should be resolvable URLs.
-- URIs should lead to an address where the requirement is described. For example, for automated conformance testing: An error message could link to the requirement for further explanation.
-- We believe that with an MA for resources, the requirements can be handled as suggested above.
-
-Furthermore,
-
-- Internal numbers can be added in addition to the URIs, but the URIs are mandatory and will be used for reference.
-- Write the whole word "Requirement" or "Recommendation" in documents, not abbreviations.
-- The word "Shall" must not be used outside of requirements. Except for the data dictionary, but then in constraints that are also specified as requirements.
-- Each identified requirement should have one specified requirement. Several parts can be handled as linked requirements.
-- There is a need for some way of separating the requirement text from the rest of the document.
 
 ## General remarks
 
-Much information can be stored and derived from Enterprise Architect. However, three matters are important:
+It is possible store and derive much information from UML models. However, three matters are important:
 
-* We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
-* There needs to be a balance between the effort put into automated documentation and the output achieved. If it gets too complex to derive some part of the documentation, it may not be worth doing it automatically. 
-* Automatization that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
-* Early involvement with project teams is essential for implementation of MDD as a way of working. Showing the efforts and requirements.
-* TODO: Describe the model requirements and the documentation process. Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx based on findings from this group. Github only, not Word document.
+* We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. Enterprise Architect is a UML tool, not a word-processing tool.
+* There must be a balance between the effort put into automated documentation and the output achieved. If it gets too complex to derive some part of the documentation, it may not be worth doing it automatically. 
+* Automation that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
 
-***
+> In general, we conside early involvement with project teams to be essential for implementation of MDD as a way of working. The efforts and requirements should be demonstrated early in the project.
+
+
+
+## Formatting of URIs
+
+We have discussed the formatting of the URIs in documents, as input to the description of an ISO/TC 211 good practice on document style. Preferably, the URIs should be complete in the documents (for example, `https://standards.isotc211.org/19131/-/2/req/content/specification-language`), and not fragments (for example, `/req/content/specification-language`). Furthermore, they should be resolvable to an address where the content is described. This is useful, for example, for automated conformance testing: An error message could link to the requirement for further explanation.
+
+However, as this setup has caused some concerns in ISO CS, our suggested approach is: 
+
+> - Each document shall contain a core URI to be used for the modular specification  (for example, `https://standards.isotc211.org/19131/-/2`). The core URI shall be resolvable, leading to a page that simply contains a list of identified objects (instances of subtypes of IdentifiedObject)  (only identifier and name) for this modular specification, but no further information. 
+>
+> - URIs for identified objects (instances of subtypes of IdentifiedObject) shall be written as fragments  (for example, `/req/content/specification-language`) and shall be formatted as normal text, not as hyperlinks.
+> - Each identified requirement shall have only one specified requirement. Several parts can be handled as linked requirements.
+
+
 
 ## Normative references
 
@@ -350,6 +359,7 @@ The terminology in the model needs to be according to the ISO terminology. The O
   (Not part of the UML metamodel)
 * Modelled as classes according to a UML Profile with stereotypes for requirements class, normative statements etc..., ref https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/5/comments/13 
 * How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
+* There is a need for some way of separating the requirement text from the rest of the document.
 
 ### TODOs
 
