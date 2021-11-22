@@ -11,12 +11,15 @@ Draft extended report: Knut Jetlund, 2021-11-21
 
 # Abbreviations
 
-| Abbreviation | Full name                  |
-| ------------ | -------------------------- |
-| EA           | Enterprise Architect       |
-| MDD          | Model-driven documentation |
-| MDA          | Model-driven architecture  |
-| UML          | Unified Modelling Language |
+| Abbreviation | Full name                                         |
+| ------------ | ------------------------------------------------- |
+| EA           | Enterprise Architect                              |
+| HM           | The ISO/TC 211 Harmonized UML Model               |
+| HMMG         | The ISO/TC 211 Harmonized Model Maintenance Group |
+| MDD          | Model-driven documentation                        |
+| MDA          | Model-driven architecture                         |
+| UML          | Unified Modelling Language                        |
+| TMG          | The ISO/TC 211 Terminology Maintenance Group      |
 
 
 
@@ -292,18 +295,12 @@ However, as this setup has caused some concerns in ISO CS, our suggested approac
 
 ## Normative references
 
-The clause on normative references contains a formatted list of standards that the document in question have a normative reference to. 
+The clause on normative references in ISO documents contains a formatted list of standards that the document in question have a normative reference to. 
 
-### Source and processing
+* It is possible to derive a list of normative references based on dependencies in the UML model. A script could be developed for summarizing references per main standards package in the HM and export to a file, or Metanorma could extract the information directly from the UML model. 
+* Manual editing will be required in addition, as some standards have normative references that cannot be expressed in UML.
 
-* A list of normative references based on dependencies in the UML model can be exported from EA. As a script that summarizes per main standards package in the HM, as an EA report, or Metanorma could extract the information from the UML model. 
-* Manual editing will be required in addition. Some standards have normative references that cannot be expressed in UML.
 
-CityGML: Written manually
-
-### TODOs
-
-* Develop scripts for documenting references in the HM
 
 ***
 
@@ -311,39 +308,23 @@ CityGML: Written manually
 
 The clause on terms and definitions contains a formatted list of terms that are relevant for the document in question. The terms can be defined in the official ISO/TC 211 Term repository (MLGT), in other sources, or defined by the document in question. 
 
-### Source and processing
+- The list of existing terms that are relevant for a specific standard could be generated automatically, based on an analysis of the terms used in the document.
+- TMG and Ribose plan to implement a vocabulary service for Geolexica that may be used. 
+- New terms must be added manually.
 
-Could the list of existing terms relevant for a specific standard be generated automatically? Based on an analysis of the terms used in the document.
-TMG/Ribose plan to implement a vocabulary service for Geolexica that may be used. 
 
-CityGML: Written manually
-
-***
-
-## Conformance and abstract test suite
-
-The clauses on conformance and abstract test suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between conformance and normative statements. 
-
-### Source and processing
-
-* Could possibly be described as instances of the ISO 19105 Conceptual model, in XML or in UML Instance diagrams.  
-  Note: there are significant differences between the form of requirements and conformance classes from standard to standard. Not everything can be related to the UML model. 
-* Another option could be Requirements classes in EA - as described at https://sparxsystems.com/enterprise_architect_user_guide/15.2/model_domains/requirementsmanagement.html & https://sparxsystems.com/downloads/whitepapers/Requirements_Management_in_Enterprise_Architect.pdf
-  (Not part of the UML metamodel)
-* CityGML: Generated from scripts. Ref https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML#shell-scripts-and-templates
-
-### Questions
-
-How should conformance classes and tests be prepared? 
-
-* CityGML has used AsciiDoc templates: https://github.com/ISO-TC211/AutomatedDocumentation/tree/master/Examples/CityGML/Templates
-* Other options: XML according to the model for normative statements
-
-**We cannot expect everyone to know XML or AsciiDoc editing**
 
 ***
 
-***
+## Conformance clause and the annex on Abstract test suite 
+
+The clause on Conformance and the annex on Abstract test suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between the abstract test suite, conformance classes and requirements, as can be seen in the draft conceptual model.
+
+- With the different parts of a modular specification described in UML according to the draft conceptual model, the two document parts could be derived from the modular specification UML model.
+
+Note: there are significant differences between the form of requirements and conformance classes from standard to standard. Some requirements are closely related to elements in a UML model (not the modular specification) defined by the standard, while others are independent of UML elements. However, a model of a modular specification would be a model of its own, where requirements can be defined related or non-related to other elements.  
+
+
 
 ## Normative statements
 
@@ -361,9 +342,7 @@ The terminology in the model needs to be according to the ISO terminology. The O
 * How to insert statements in the final document? Scripts as for CityGML, Metanorma? 
 * There is a need for some way of separating the requirement text from the rest of the document.
 
-### TODOs
 
-* Develop the conceptual model
 
 ## Model documentation
 
@@ -371,8 +350,6 @@ The model documentation is the main outcome of the UML model, with two main part
 
 * Summary tables
 * Data dictionary
-
-### Source and processing
 
 The source is the UML model. 
 The documentation can be exported as reports based on EA templates, or Metanorma can link into XMI files. Further processing in Metanorma, Word, AsciiDoc
@@ -390,15 +367,12 @@ Other solutions:
 
 TODO: Ribose will test Metanorma for deriving the CityGML documentation, and compare with the current documentation.
 
-#### Questions 
 
-* How to combine with written text? CityGML: Copy-paste. Save as AsciiDoc for inclusion in the final document. 
-* Order of packages and elements? CityGML: Came out alphabetically, manual editing. 
 
 
 ***
 
-### Supporting documentation
+## Supporting documentation
 
 Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. Written in AsciiDoc, Word or other tools and combined with the derived model documentation.
 See also opportunities in EA for linking to written text: https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/7/comments/2
