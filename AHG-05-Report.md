@@ -374,6 +374,13 @@ Some manual editing of the document may be required in addition, for combining t
 Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. This supportive documentation can be written i text editors sucha as AsciiDoc or Word or and needs to be combined with the derived model documentation and normative statements.
 
 
+
+
+
+------
+
+# THE REMAINING PART IS UNDER CONSTRUCTION!
+
 ------
 
 # Model-driven documentation of a modular specification
@@ -408,3 +415,4 @@ We also see that in some cases, documenting requirements in the notes field in a
 - Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) based on findings from this group. Github only, not Word document.
 - Recommend the use of MDD for ISO/TC 211 standards. Requires early involvement of modelling expertice
 - NWIP for a conceptual model for normative statements
+- Summary of findings...
