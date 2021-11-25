@@ -98,6 +98,14 @@ The work in AHG 5 has been based on a discussions in a series of ten meetings:
 
 The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021). 
 
+...something about OGC Modular Spec, ref mail from Robert Gibb:
+
+```
+However as I read the report’s description of the draft conceptual UML model for 19105 and the improvements, I found myself wondering how these improvements related to the OGC Modular Spec – but that question isn’t addressed in the report. So I wonder whether a statement is needed that says what the relationship is between the recommendations in this report for improving Annex B of ISO/DIS 19105 (2021) and the status of OGC Modular Spec (2009) .. I cant remember what the overlap and differences are between Annex B of ISO/DIS 19105 (2021) & OGC Modular Spec (2009) and therefore whether this report tends to make them align more or less. I’m thinking that JAG should pick up this discussion and that at the end of the process the outcome should be a document that has a common underlying UML structure between the two organisations
+```
+
+
+
 NOTE: This is a draft model that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
 
 ![Conceptual model of normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Modified%20conceptual%20model%20with%20normative%20statements.png)
@@ -329,7 +337,7 @@ The [ISO directives, part 2](https://www.iso.org/sites/directives/current/part2/
 
 > "The user of the document shall be able to identify the requirements he/she is obliged to satisfy in order to claim conformance to a document. The user shall also be able to distinguish these requirements from other types of provision (recommendations, permissions, possibilities and capabilities)."
 
-In the draft conceptual model of a modular specification, we have defined the three types provisions that are most commonly used in ISO/TC 211 standards as subtypes of a class `NormativeStatements`: Requirements, Recommendations and Permissions. Among these, Requirements are the only ones that are tested for conformance. The term `Normative Statement`is also used in the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
+In the draft conceptual model of a modular specification, we have defined the three types provisions that are most commonly used in ISO/TC 211 standards as subtypes of a class `NormativeStatements`: Requirements, Recommendations and Permissions. Among these, Requirements are the only ones that are tested for conformance. The term `Normative Statement`is also used for a supertypes of these three types of provisions in the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
 
 Note: there are significant differences between the type of normative statements and conformance classes from standard to standard. Some requirements are closely related to elements in a standard's main UML model (not the modular specification model), while others are independent of UML elements. However, a model of a modular specification would be a model of its own, where requirements can be defined and related or non-related to other elements. 
 
@@ -412,6 +420,7 @@ We also see that in some cases, documenting requirements in the notes field in a
 
 # Recomendations to the ISO/TC 211 plenary
 
+- Finalize the report and present at the next plenary, in June 2022
 - Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) based on findings from this group. Github only, not Word document.
 - Recommend the use of MDD for ISO/TC 211 standards. Requires early involvement of modelling expertice
 - NWIP for a conceptual model for normative statements
