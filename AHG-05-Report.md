@@ -96,15 +96,7 @@ The work in AHG 5 has been based on a discussions in a series of ten meetings:
 
 ### Fundamentals
 
-The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021). 
-
-...something about OGC Modular Spec, ref mail from Robert Gibb:
-
-```
-However as I read the report’s description of the draft conceptual UML model for 19105 and the improvements, I found myself wondering how these improvements related to the OGC Modular Spec – but that question isn’t addressed in the report. So I wonder whether a statement is needed that says what the relationship is between the recommendations in this report for improving Annex B of ISO/DIS 19105 (2021) and the status of OGC Modular Spec (2009) .. I cant remember what the overlap and differences are between Annex B of ISO/DIS 19105 (2021) & OGC Modular Spec (2009) and therefore whether this report tends to make them align more or less. I’m thinking that JAG should pick up this discussion and that at the end of the process the outcome should be a document that has a common underlying UML structure between the two organisations
-```
-
-
+The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021), and incorporates elements from the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
 
 NOTE: This is a draft model that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
 
@@ -112,7 +104,7 @@ NOTE: This is a draft model that need further development through a formal ISO/T
 
 Figure 1: Draft conceptual UML model for a modular specification
 
-### Improvements to the ISO 19105 model
+### Improvements and extensions to the ISO 19105 model
 
 The UML model in ISO 19105 is merely an illustration of the concepts in a modular specification. In order to prepare the model for implementation and MDD, we made the following improvements:
 
@@ -122,6 +114,11 @@ The UML model in ISO 19105 is merely an illustration of the concepts in a modula
 * Moved role names that were placed at the wrong association end.
 * Changed role names that were not NCNames.
 * Added attributes for identification and test descriptions.
+
+Besides, elements from the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762) were implemented as extensions to the ISO 19105 model: 
+
+- Classes for normative statements (Requirement, Recommendation, Permission)
+- A Class for the Specification Target (Standardization Target)
 
 ### Model elements
 
@@ -156,7 +153,7 @@ Abstract class which is the superclass for the concrete classes `Requirement`, `
 
 #### SpecificationTarget
 
-The specification target  for a requirement class.
+The specification target for a requirement class.
 
 #### ExternalSpecification
 
@@ -252,6 +249,8 @@ The model may very well be used by other communities as well, not only internall
 ### Conclusion
 
 > We did not reach a final conclusion, but we consider  the most likely approach would be a NWIP for a TR/TS. However, we recommend to gain some experiences with implementations of the draft model first.
+
+> Besides, the model should be harmonized with the parallel work in OGC, focusing on establishing a common conceptual model for modular specification in the two organizations. 
 
 
 
@@ -425,3 +424,4 @@ We also see that in some cases, documenting requirements in the notes field in a
 - Recommend the use of MDD for ISO/TC 211 standards. Requires early involvement of modelling expertice
 - NWIP for a conceptual model for normative statements
 - Summary of findings...
+- JAG should pick up this discussion and that at the end of the process the outcome should be a document that has a common underlying UML structure between the two organisations
