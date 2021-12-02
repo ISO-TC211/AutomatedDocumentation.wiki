@@ -11,11 +11,11 @@ Documentation part|UML (EA Documentation templates, ShapeChange, Derive from XMI
 |[Abstract test suite](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/MDD-Sources-and-processes#conformance-and-abstract-test-suite)|Can be modelled in UML (Extended 19105 model)|Manual editing may be required in addition|
 
 # General remarks
-Much information can be stored and derived from Enterprise Architect. However, three matters are important:
-* We should not put information into the UML model that can be easier maintained elsewhere or try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
-* There needs to be a balance between the effort put into automated documentation and the output achieved. If it gets too complex to derive some part of the documentation, it may not be worth doing it automatically. 
-* Automatization that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
-* Early involvement with project teams is essential for implementation of MDD as a way of working. Showing the efforts and requirements.
+A great deal of information can be stored and derived from Enterprise Architect. However, there are key points to consider:
+* It is recommended to not put information into the UML model that can be more easily maintained elsewhere, or to try to use UML outside of its purpose. EA is a UML tool, not a word-processing tool.
+* A balance must be maintained between the effort put into automated documentation and the output achieved. If deriving parts of the documentation from the model become too complicated, it may not be worth doing it automatically. 
+* Automation that depends heavily on specific EA functionality or EA's XMI implementation should be avoided to the extent possible, in order to be more technology agnostic.  
+* Early involvement with project teams is essential for implementation of MDD as a way of working. It is important to educate teams on the requirements and working processes.
 * TODO: Describe the model requirements and the documentation process. Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx based on findings from this group. Github only, not Word document.
 
 ***
@@ -24,7 +24,7 @@ Much information can be stored and derived from Enterprise Architect. However, t
 The clause on normative references contains a formatted list of standards that the document in question have a normative reference to. 
 ## Source and processing
 * A list of normative references based on dependencies in the UML model can be exported from EA. As a script that summarizes per main standards package in the HM, as an EA report, or Metanorma could extract the information from the UML model. 
-* Manual editing will be required in addition. Some standards have normative references that cannot be expressed in UML.
+* Manual editing will be required to some extent. Some standards have normative references that cannot be expressed in UML.
 
 CityGML: Written manually
 
@@ -108,5 +108,5 @@ TODO: Ribose will test Metanorma for deriving the CityGML documentation, and com
 ***
 
 # Supporting documentation
-Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. Written in AsciiDoc, Word or other tools and combined with the derived model documentation.
+Not every aspect of a standard is fit for describing in UML. In general, extra documentation will be needed. Additional documentation may be written in AsciiDoc, Word or other tools and combined with the derived model documentation.
 See also opportunities in EA for linking to written text: https://github.com/orgs/ISO-TC211/teams/adhoc-automated-documentation/discussions/7/comments/2
