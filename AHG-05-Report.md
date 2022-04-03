@@ -192,9 +192,9 @@ Figure 3: Example modular specification based on the UML Profile.
 
 
 
-![Example Conformance test](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ExampleConformance.png)
+![Example Conformance and requirement](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20of%20ConformanceClass%20and%20Requirements.png)
 
-Figure 4: Example test case based on the UML Profile. 
+Figure 4: Example test cases and requirements based on the UML Profile. 
 
 
 
