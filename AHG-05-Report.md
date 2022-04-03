@@ -238,14 +238,14 @@ The conceptual models presented in this report is a draft model, discussed and t
 
 - Internal ISO/TC 211 document without any formal standardization.
 
-- Addendum to, or revision of ISO 19105.
+- Addendum to, or revision of, ISO 19105.
 
 - Individual standardization project, as Technical Specification, Technical Report or International Standard.
 
 
 ### Arguments for some kind of standardization
 
-The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, in national specifications. 
+The model may very well be used by other communities as well, not only internally in ISO/TC 211. For example, in international domain models, or regional and national specifications. 
 
 ### Conclusion
 
@@ -267,15 +267,13 @@ We have discussed sources and possible processing for MDD for different parts of
 |---------------------------------------------|---------------------------------------------|---------------------------------------------|----|
 |Normative references|Can be dervied from dependencies in the UML model.|Manual editing may be required in addition. Some normative references cannot be expressed in UML.||
 |Terms and definitions||Written text with new defintitions|Existing definitions could possibly be exported from Geolexica|
-|Conformance|Should be the derived from a modular specification UML model.|||
-|Normative statements|Should be the derived from a modular specification UML model.|Some manual editing may be required in addition, for combining with model documentation and supporting documentation.||
-|Model documentation|Should be derived from the standard's UML model, including all definitions. |Some manual editing may be required for combining with supporting documentation.||
+|Conformance|Should be the derived from an implementation of the modular specification model (UML, XML or RDF).|||
+|Normative statements|Should be the derived from an implementation of the modular specification model (UML, XML or RDF).|Some manual editing may be required in addition, for combining with model documentation and supporting documentation.||
+|Model documentation|Should be derived from the UML model of the standard, including all definitions. |Some manual editing may be required for combining with supporting documentation.||
 |Supporting documentation||May need to be combined with derived documentation.||
-|Abstract test suite|Should be the derived from a modular specification UML model.|||
+|Abstract test suite|Should be the derived from an implementation of the modular specification model (UML, XML or RDF).|||
 
 Table 1: Overview of sources and processing for MDD.
-
-
 
 ## General remarks
 
@@ -286,8 +284,6 @@ It is possible store and derive much information from UML models. However, three
 * Automation that depends heavily on specific EA functionality or specific EA XMI files should be avoided as far as possible, in order to be interoperable.  
 
 > In general, we consider early involvement with project teams to be essential for implementation of MDD as a way of working. The efforts and requirements should be demonstrated early in the project.
-
-
 
 ## Formatting of URIs
 
@@ -300,26 +296,20 @@ However, as this setup has caused some concerns in ISO CS, our suggested approac
 > - URIs for identified objects (instances of subtypes of IdentifiedObject) shall be written as fragments  (for example, `/req/content/specification-language`) and shall be formatted as normal text, not as hyperlinks.
 > - Each identified requirement shall have only one specified requirement. Several parts can be handled as linked requirements.
 
-
-
 ## Normative references
 
 The clause on normative references in ISO documents contains a formatted list of standards that the document in question have a normative reference to. 
 
-* A UML model that defines the main content of a standard (not the modular specification model) will normally contain references to other standards. It is possible to derive a list of normative references based on dependencies in the UML model. A script could be developed for summarizing references per main standards package in the HM and export to a file, or Metanorma could extract the information directly from the UML model. 
-* Manual editing will be required in addition, as some standards have normative references that cannot be expressed in UML. Besides, some standards don't have UML model at all.
-
-
+* A UML model that defines the main content of a standard (not the modular specification model) will normally contain references to other standards. It is possible to derive a list of normative references based on dependencies in the UML model. A script may be developed for summarizing references per main standards package in the HM and export to a file, or Metanorma (or other tools) may extract the information directly from the UML model. 
+* Manual editing will probably be required in addition, as some standards have normative references that cannot be expressed in UML. Besides, some standards don't have a UML model at all.
 
 ## Terms and definitions
 
-The clause on terms and definitions contains a formatted list of terms that are relevant for the document in question. Existing terms can be defined in the MLGT, in other sources, while new terms are defined by the standard in question. 
+The clause on terms and definitions contains a formatted list of terms that are relevant for the document in question. Existing terms can be defined in the MLGT or in other sources, while new terms are defined by the standard in question. 
 
 - The list of existing terms that are relevant for a specific standard may be generated automatically, based on an analysis of the terms used in the document.
 - TMG and Ribose plan to implement a vocabulary service for Geolexica that may be used for existing terms from the MLGT. 
 - New terms must be added manually.
-
-
 
 ## Conformance clause and the annex on Abstract Test Suite 
 
@@ -329,17 +319,17 @@ The clause on Conformance and the annex on Abstract Test Suite contain tables an
 
 > Therefore, conformance classes and abstract test cases should be described according to the draft model of a modular specification. 
 
-
-
-## Normative statements
+## Norative statements
 
 The [ISO directives, part 2](https://www.iso.org/sites/directives/current/part2/index.xhtml#_idTextAnchor078) describes different kinds of expressions of provisions, with rules for verbal forms, stating that 
 
 > "The user of the document shall be able to identify the requirements he/she is obliged to satisfy in order to claim conformance to a document. The user shall also be able to distinguish these requirements from other types of provision (recommendations, permissions, possibilities and capabilities)."
 
-In the draft conceptual model of a modular specification, we have defined the three types provisions that are most commonly used in ISO/TC 211 standards as subtypes of a class `NormativeStatements`: Requirements, Recommendations and Permissions. Among these, Requirements are the only ones that are tested for conformance. The term `Normative Statement`is also used for a supertypes of these three types of provisions in the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
+In the draft conceptual model of a modular specification, we have defined the three kinds of provisions that are most commonly used in ISO/TC 211 standards as subtypes of a class `NormativeStatements`: Requirements, Recommendations and Permissions. Among these, Requirements are the only provisions that are tested for conformance. 
 
-Note: there are significant differences between the type of normative statements and conformance classes from standard to standard. Some requirements are closely related to elements in a standard's main UML model (not the modular specification model), while others are independent of UML elements. However, a model of a modular specification would be a model of its own, where requirements can be defined and related or non-related to other elements. 
+NOTE: The term `Normative Statement`is also used for a supertypes of these three types of provisions in the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
+
+NOTE: There are significant differences between the expressions of normative statements and conformance classes from standard to standard. Some requirements are closely related to elements defined in the main UML model of a standard (not the modular specification model), while others are independent of model elements. Independent of this, a model of a modular specification will be a model of its own, where requirements can be defined and related other elements or not. 
 
 - By describing the standard as a modular specification according to the draft conceptual model, normative statements and their relations to conformance classes and abstract test suites may be derived from the modular specification model.
 
@@ -349,17 +339,17 @@ Some manual editing of the document may be required in addition, for combining t
 
 > For the formatting of documents, we will emphasize that there needs to be some way of separating the text of normative statements from the rest of the document.
 
-
-
 ## Model documentation
 
-UML models have been used for describing the main content of the majority of ISO/TC 211 standards. A previous ad hoc group initiated by ISO/TC 211 investigated whether and how documentation can be produced from UML models. The scope did not explicitly state which models, but they focused on the UML models in the HM. However, the documentation tools should be applicable for any UML model modelled according to ISO 19103, regardless of their inclusion in the harmonized model. Automatic generation of documentation of UML models would also be useful for UML application schemas at global, regional and local (national) level.
+UML models have been used for describing the main content of the majority of ISO/TC 211 standards. Therefore, a previous ad hoc group initiated by ISO/TC 211 investigated whether and how documentation can be produced from UML models. The scope of the previous group did not explicitly state which models that should be documented, but they focused on the UML models in the HM and the documentation as these in ISO documents. 
+
+However, such documentation tools should be applicable for any UML model modelled according to ISO 19103, regardless of their inclusion in the harmonized model. Automatic generation of documentation of UML models would also be useful for UML application schemas at global, regional and national level.
 
 - The documentation of the tools is available in the [report on Automatic generation of documentation from UML models](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx)
 - A documentation template for Enterprise Architect is available at [EA-template](https://github.com/ISO-TC211/UML-Best-Practices/raw/master/DocumentationOfUMLModels/EA-template/ISOTC11_EA_report_template.zip)
 - Shape Change configuration and a demo UML model is available at [ShapeChange](https://github.com/ISO-TC211/UML-Best-Practices/tree/master/DocumentationOfUMLModels/ShapeChange)
 
-More recent work by OGC and Ribose, and in the ISO/TC 211 standard ISO 19170-1 has proved how alternative tools such as Metanorma and AsciiDoc can be used for production of model documentation. These tools has  the ability to update already derived documents from changes in the UML model, instead of not just deriving a new report
+More recent work by OGC and Ribose, and in the ISO/TC 211 standard ISO 19170-1 has proved how alternative tools such as Metanorma and AsciiDoc can be used for production of model documentation. These tools has  the ability to update already derived documents from changes in the UML model, instead of not just deriving a new report.
 
 The model documentation is the main outcome of the UML model, with two main parts that are either interwoven or in separate clauses of the document:
 
@@ -368,7 +358,7 @@ The model documentation is the main outcome of the UML model, with two main part
 
 > The source for the model documentation and data dictionary in ISO/TC 211 documents should always be the UML model.
 >
-> In order to succeed with an automated documentation of UML models, it is vital that the models are complete and modeled according to modeling rules in ISO 19103 (and possibly ISO 19109, depending on the level of abstraction).  Completeness is essential, in particular definitions at all levels in the model. Furthermore, model must be structured as a story with diagrams in correct order.
+> In order to succeed with an automated documentation of UML models, it is vital that the models are complete and modeled according to modeling rules in ISO 19103 (and possibly ISO 19109, depending on the level of abstraction).  Completeness is essential, in particular definitions at all levels in the model. Furthermore, a model must be structured as a story with diagrams in correct order to ensure the correct order in the document.
 
 Some manual editing of the document may be required in addition, for combining the model documentation with normative statements and supporting documentation. 
 
