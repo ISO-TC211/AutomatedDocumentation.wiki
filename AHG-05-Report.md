@@ -185,9 +185,10 @@ Figure 2: Draft UML Profile implementation of the conceptual model.
 
 
 
-![Example specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20specification.png)
 
-Figure 3: Example specification based on the UML Profile. NOTE: This is based on the first edition, with implementation as UML Packages.
+![Example modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Example%20of%20a%20modular%20specification.png)
+
+Figure 3: Example modular specification based on the UML Profile.
 
 
 
