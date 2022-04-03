@@ -84,7 +84,7 @@ The work in AHG 5 has been based on a discussions in a series of ten meetings:
 |7|2021-05-20|Conceptual model of normative statements|[20210520 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/7th%20Virtual%2020%20May%202021/name.1621581659034)|
 |8|2021-09-30|The conceptual model of a modular specification<br />Examples of MDD|[20210930 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/8th%20Virtual%2030%20Sep%202021/name)|
 |9|2021-10-28|Towards a TC211 good practice on document style |[20210028 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/9th%20Virtual%2028%20Oct%202021/name.1635431379157)|
-|10|2021-11-25|AHG Report|[20211125 Minutes]()|
+|10|2021-11-25|AHG Report|[20211125 Minutes](https://sd.iso.org/documents/ui/#!/browse/iso/iso-tc-211/iso-tc-211-ahg-5/library/3/10th%20Virtual%2025%20Nov%202021/name)|
 
 
 
@@ -96,15 +96,15 @@ The work in AHG 5 has been based on a discussions in a series of ten meetings:
 
 ### Fundamentals
 
-The draft conceptual model of a modular specification is developed as an improvement and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021), and incorporates elements from the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
+The draft conceptual model of a modular specification is a further development and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021), and incorporates elements from the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
 
-NOTE: This is a draft model that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
+NOTE: The conceptual model is a draft that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
 
 ![Conceptual model of normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Modified%20conceptual%20model%20with%20normative%20statements.png)
 
 Figure 1: Draft conceptual UML model for a modular specification
 
-### Improvements and extensions to the ISO 19105 model
+### Further development and extensions to the ISO 19105 model
 
 The UML model in ISO 19105 is merely an illustration of the concepts in a modular specification. In order to prepare the model for implementation and MDD, we made the following improvements:
 
@@ -134,7 +134,7 @@ Abstract class that defines attributes for identifiers, for use in several class
 
 - **name (1..1)** : The local name (identifier) within the document. Can be a string (e.g., "multi-curve") or a number (Requirement 1). If used, prefixes that represents the type of IdentifiedObject should be written as whole words (for example, "Requirement 1", not "Req 1"). 
 
-An alternative and more descriptive name of this property could be `localId`. However, we recommend the `name`, for direct implementation as the core property `name` in the UML profile.
+An alternative and more descriptive name of this property could be `localId`. However, we recommend the term `name`, for direct implementation as the core property `name` in the UML profile.
 
 - **text (0..1)** : Description of the IdentifiedObject. 
 
@@ -177,7 +177,7 @@ Implementation as a UML Profile has the advantage that conformance tests and nor
 
 In our implementation, all UML classes from the conceptual model are implemented as extensions of the metaclass `Class`. Originally, several classes were implemented as UML packages. However, an implementation as classes gives the advantage that associations can be created from e.g. a requirements class to something else, e.g. to indicate the specification target of a requirements class. Which then again could make it possible to ask questions like "Which requirements classes standardize application schemas?". 
 
-Tagged values in EA can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
+Tagged values in EA can only contain 255 characters, which proved to be an issue for requirement texts. Sparx has a [workaround](https://www.sparxsystems.com/enterprise_architect_user_guide/15.2/automation/taggedvalue.html). However, we consider that a better and more user-friendly option is to use the `Notes` field (UML `documentation`) for implementation for the `text ` attribute. 
 
 ![UML Profile for a modular specification](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/ISOTC%20211%20Conformance%20and%20testing%20Profile.png)
 
