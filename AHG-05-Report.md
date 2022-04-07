@@ -407,11 +407,7 @@ Some manual editing of the document may be required in addition, for combining t
 
 Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. This supportive documentation can be written i text editors sucha as AsciiDoc or Word or and needs to be combined with the derived model documentation and normative statements.
 
-------
 
-# THE REMAINING PART IS UNDER CONSTRUCTION!
-
-------
 
 # MDD Pilots and experiences
 
