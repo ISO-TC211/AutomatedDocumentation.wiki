@@ -413,38 +413,61 @@ Not every aspect of a standard is fit for describing in UML. Some extra document
 
 ------
 
-# Model-driven documentation of a modular specification
+# MDD Pilots and experiences
 
-Based on the modular spec model - conformance, normative statements, abstract test suite
+The current experiences with MDD in ISO/TC 211 and OGC are mainly limited to model documentation (figures and data dictionary). As the draft conceptual model of a modular specification was developed in this Ad hoc group, there are no standards yet where the model has been implemented. However, several standards projects have started to describe normative statements in UML. First and foremost, the revision project for ISO 19103 is following the draft model. 
 
-Derive documentation for UML model, including dictionary
+## Pilots
 
-Tools for documentation need to be able to update the content of documents from changes in the UML model. 
+With the help from Ribose Inc., several recent standards documents (or parts of the documents) have been produced based on MDD:
+
+### ISO 19170-1
+
+The full model documentation in the ISO 19170-1 standards document is generated from the ISO/TC 211 HM. While a previous version was derived from a ShapeChange Metanorma AsciiDoc export, the final version was based on direct access to the Enterprise Architect project from Metanorma.  
+
+The document structure follows the order and hierarchy of the UML packages. Each subpackage of the main standard becomes a main clause in the document (6, 7, 8), with diagrams and a full textual documentation integrated in these clauses. 
+
+Requirements are maintained outside of the model.
+
+### OGC CityGML 3.0
+
+The model documentation and the data dictionary for OGC CityGML 3.0 was generated in a one-step process from the CityGML UML model and represented in HTML: [OGC City Geography Markup Language (CityGML) Part 1: Conceptual Model Standard](https://docs.ogc.org/is/20-010/20-010.html). The model documentation and the data dictionary is described in separate main clauses (6 and 7) .
+
+Requirements are maintained in scripts outside of the model.
+
+### ISO 19123-1
+
+The data dictionary (Annex F) for ISO 19123-1 was derived from the ISO/TC 211 HM and merged into the standard document. Unlike ISO 19170-1 and CityGML 3.0, this was a one-time process, not an automated update of a complete document.
 
 
 
-## MDD Pilots and experiences
+## Experiences and identified issues:
 
-Ronald Tse presented the latest version of the tools for deriving documentation, with ISO 19170-1 and CityGML as examples. Some issues:
+Some issues that have been identified in the MDD pilots:
 
-- Some challenges with file formats for diagrams. NOTE: ISO CS prefer separate EMF files, for translation. They accept PNG for UML diagrams, as we do not want them to be able to perform changes that may break the model. We have a good relation to ISO CS on this issue.
-- Should the model-derived content in standards documents be purely machine-written, or can some content in between be manually written? This group suggest that manually written content should be avoided for the clauses in question.
-- Structure of the tables for representing classes, attributes and associations: ISO/TC 211 standard have used many different layouts for those tables. We suggest to have only one layout, which can be derived from the UML model.
-- For ISO 19170-1, each subpackage becomes a main clause in the document (6, 7, 8). For other standards, it may be better with only one main clause for the model documentation, with subclauses (6.1, 6.2, 6.3 ...). This can be configured.
+- Tools for documentation need to be able to update the content of documents from changes in the UML model, instead of producing a complete new document. 
+- ISO/TC 211 standards and OGC standards have used many different structures and layouts for data dictionaries (for representing classes, attributes and associations). Such differences can be avoided with MDD and a standardized layout.
+- The different structural approaches in ISO 19170-1 and OGC CityGML (integrated dictionary or separate clauses) can be configured.
+- Should the model-derived content in standards documents be purely machine-written, or can some content in between be manually written? Manually written content should be avoided for the clauses in question.
 
-Ronald Tse presented status and experiences from the work on automated documentation for OGC specifications and ISO standards. The final documentation of CityGML 3.0 was produced in a one-step process. Some experiences from CityGML and ISO 19170-1 should be taken into consideration as best practices, concerning how to structure the model for best possible automated documentation. The ISO online authoring tool will be tested in the ISO 19103 revision project. For the automated documentation process, we will need functionality for importing documents into the authoring tool. Metanorma supports the XML format that is used.
+The ISO online authoring tool will be tested in the ISO 19103 revision project. For the automated documentation process, we will need functionality for importing documents into the authoring tool. Metanorma supports the XML format that is used, but we do not yet know whether the online tool will allow for import.
 
-We also see that in some cases, documenting requirements in the notes field in a UML model is not sufficient, as discussed in issue [#8](https://github.com/ISO-TC211/AutomatedDocumentation/issues/8). A possible approach is to provide links to an extended description.
+We also see that in some cases, documenting requirements in the notes field in a UML model is not sufficient, for example for formulas. A possible approach is to provide links to an extended description.
 
 
-
-------
 
 # Recomendations to the ISO/TC 211 plenary
 
-- Finalize the report and present at the next plenary, in June 2022
-- Update the existing documentation (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) based on findings from this group. Github only, not Word document.
-- Recommend the use of MDD for ISO/TC 211 standards. Requires early involvement of modelling expertice
-- NWIP for a conceptual model for normative statements
-- Summary of findings...
-- JAG should pick up this discussion and that at the end of the process the outcome should be a document that has a common underlying UML structure between the two organisations
+- We recommend to use MDD for ISO/TC 211 standards as the main way of documenting UML models. NOTE: This will requires an early involvement of modelling expertice in standardization projects, to help the project getting started with UML in the best way.
+
+- We recommend to set up a NWIP for standardizing the conceptual model for a modular specification. This should be done in collaboration with OGC.
+
+- The layout for model documentation and data dictionary should be standardized.
+
+- JAG should pick up this discussion. At the end of the process, the outcome should be a MDD processing based on a common underlying UML structure for ISO/TC 211 and OGC.
+
+- Experiences from the pilots concerning how to structure the model for best possible automated documentation should be taken into consideration as best practices and documented on the [UML Best Practices Wiki]([Home · ISO-TC211/UML-Best-Practices Wiki (github.com)](https://github.com/ISO-TC211/UML-Best-Practices/wiki)), .
+
+- The existing documentation on MDD in the [UML Best Practices Wiki]([Home · ISO-TC211/UML-Best-Practices Wiki (github.com)](https://github.com/ISO-TC211/UML-Best-Practices/wiki))  (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) should be updated from findings in the pilots. The documentation should be a pure GitHub Wiki, not a linked Word document.
+
+  
