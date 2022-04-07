@@ -437,7 +437,7 @@ The data dictionary (Annex F) for ISO 19123-1 was derived from the ISO/TC 211 HM
 
 
 
-## Experiences and identified issues:
+## Experiences and identified issues
 
 Some issues that have been identified in the MDD pilots:
 
@@ -462,8 +462,8 @@ We also see that in some cases, documenting requirements in the notes field in a
 
 - JAG should pick up this discussion. At the end of the process, the outcome should be a MDD processing based on a common underlying UML structure for ISO/TC 211 and OGC.
 
-- Experiences from the pilots concerning how to structure the model for best possible automated documentation should be taken into consideration as best practices and documented on the [UML Best Practices Wiki]([Home · ISO-TC211/UML-Best-Practices Wiki (github.com)](https://github.com/ISO-TC211/UML-Best-Practices/wiki)), .
+- Experiences from the pilots concerning how to structure the model for best possible automated documentation should be taken into consideration as best practices and documented on the [UML Best Practices Wiki](https://github.com/ISO-TC211/UML-Best-Practices/wiki).
 
-- The existing documentation on MDD in the [UML Best Practices Wiki]([Home · ISO-TC211/UML-Best-Practices Wiki (github.com)](https://github.com/ISO-TC211/UML-Best-Practices/wiki))  (https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) & [https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic generation of documentation from UML models.docx) should be updated from findings in the pilots. The documentation should be a pure GitHub Wiki, not a linked Word document.
+- The existing documentation on MDD in the [UML Best Practices Wiki](https://github.com/ISO-TC211/UML-Best-Practices/wiki): [Documentation of UML models](https://github.com/ISO-TC211/UML-Best-Practices/wiki/DocumentationOfUmlModels) and [Automatic generation of documentation from UML models](https://github.com/ISO-TC211/UML-Best-Practices/blob/master/DocumentationOfUMLModels/Automatic%20generation%20of%20documentation%20from%20UML%20models.docx) should be updated from findings in the pilots. The documentation should be a pure GitHub Wiki, not a linked Word document.
 
   
