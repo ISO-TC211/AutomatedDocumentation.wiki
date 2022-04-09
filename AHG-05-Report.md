@@ -1,7 +1,7 @@
 ISO/TC 211 Geographic information/Geomatics
 # ISO/TC 211 Ad Hoc Group 5 Report
 
-Draft extended report: Knut Jetlund, 2021-11-21
+Draft final report: Knut Jetlund, 2022-04-09
 
 [TOC]
 
@@ -105,7 +105,7 @@ The work in AHG 5 has been based on a discussions in a series of ten meetings:
 
 The draft conceptual model of a modular specification is a further development and extension of the conceptual UML model for conformance and testing in Annex B of ISO/DIS 19105 (2021), and incorporates elements from the [OGC Modular Specification](https://portal.ogc.org/files/?artifact_id=34762). 
 
-NOTE: The conceptual model is a draft that need further development through a formal ISO/TC 211 project. Ref [Recommendations](https://github.com/ISO-TC211/AutomatedDocumentation/wiki/AHG-05-Report#recomendations-to-the-isotc-211-plenary)
+NOTE: The conceptual model is a draft that need further development through a formal ISO/TC 211 project. 
 
 ![Conceptual model of normative statements and conformance](https://github.com/ISO-TC211/AutomatedDocumentation/blob/master/Conceptual%20model/Modified%20conceptual%20model%20with%20normative%20statements.png)
 
@@ -129,6 +129,8 @@ Besides, elements from the [OGC Modular Specification](https://portal.ogc.org/fi
 - Classes for normative statements (Requirement, Recommendation, Permission)
 - A Class for the Specification Target (Standardization Target)
 
+A class for External Specification.
+
 
 
 ### Model elements
@@ -149,7 +151,7 @@ An alternative and more descriptive name of this property could be `localId`. Ho
 
 - **text (0..1)** : Description of the IdentifiedObject. 
 
-The `text`property is implemented as the core property `documentation` (`notes` in the EA user interface) in the UML profile.
+The `text` property is implemented as the core property `documentation` (`notes` in the EA user interface) in the UML profile.
 
 #### NormativeStatement with subclasses Requirement, Recommendation and Permission
 
@@ -345,7 +347,7 @@ The clause on terms and definitions contains a formatted list of terms that are 
 
 ## Conformance clause and the annex on Abstract Test Suite 
 
-The clause on Conformance and the annex on Abstract Test Suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between the abstract test suite, conformance classes and requirements, as can be seen in the draft conceptual model.
+The clause on Conformance and the annex on Abstract Test Suite contain tables and/or lists of conformance classes and tests for evaluation. There is a close relationship between the abstract test suite, conformance classes and requirements, as can be seen in the draft conceptual model of a modular specification.
 
 - By describing the standard as a modular specification according to the draft conceptual model, the two document parts may be derived from the modular specification model.
 
@@ -377,7 +379,7 @@ Some manual editing of the document may be required in addition, for combining t
 
 ## Model documentation
 
-UML models have been used for describing the main content of the majority of ISO/TC 211 standards. Therefore, a previous ad hoc group initiated by ISO/TC 211 investigated whether and how documentation can be produced from UML models. The scope of the previous group did not explicitly state which models that should be documented, but they focused on the UML models in the HM and the documentation as these in ISO documents. 
+UML models have been used for describing the main content of the majority of ISO/TC 211 standards. Therefore, a previous ad hoc group initiated by ISO/TC 211 investigated whether and how documentation can be produced from UML models. The scope of the previous group did not explicitly state which models that should be documented, but they focused on the UML models in the HM and the documentation of these in ISO documents. 
 
 However, such documentation tools should be applicable for any UML model modelled according to ISO 19103, regardless of their inclusion in the harmonized model. Automatic generation of documentation of UML models would also be useful for UML application schemas at global, regional and national level.
 
@@ -405,7 +407,7 @@ Some manual editing of the document may be required in addition, for combining t
 
 ## Supporting documentation
 
-Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. This supportive documentation can be written i text editors sucha as AsciiDoc or Word or and needs to be combined with the derived model documentation and normative statements.
+Not every aspect of a standard is fit for describing in UML. Some extra documentation will mostly be needed. This supportive documentation can be written i text editors such as AsciiDoc or Word or and needs to be combined with the derived model documentation and normative statements.
 
 
 
@@ -419,42 +421,44 @@ With the help from Ribose Inc., several recent standards documents (or parts of 
 
 ### ISO 19170-1
 
-The full model documentation in the ISO 19170-1 standards document is generated from the ISO/TC 211 HM. While a previous version was derived from a ShapeChange Metanorma AsciiDoc export, the final version was based on direct access to the Enterprise Architect project from Metanorma.  
+The full model documentation in the ISO 19170-1 standards document was generated from the ISO/TC 211 HM. A previous version was derived from a ShapeChange Metanorma AsciiDoc export of the UML model, but the final version was generated with direct access to the Enterprise Architect project from Metanorma.  
 
 The document structure follows the order and hierarchy of the UML packages. Each subpackage of the main standard becomes a main clause in the document (6, 7, 8), with diagrams and a full textual documentation integrated in these clauses. 
 
-Requirements are maintained outside of the model.
+Requirements for the 19170-1 standard are described as part of the main UML model, as Notes (Documentation) to diagrams.
 
 ### OGC CityGML 3.0
 
 The model documentation and the data dictionary for OGC CityGML 3.0 was generated in a one-step process from the CityGML UML model and represented in HTML: [OGC City Geography Markup Language (CityGML) Part 1: Conceptual Model Standard](https://docs.ogc.org/is/20-010/20-010.html). The model documentation and the data dictionary is described in separate main clauses (6 and 7) .
 
-Requirements are maintained in scripts outside of the model.
+Requirements are maintained in shell scripts outside of the model, with identical requirements being repeated for several sub clauses.
 
 ### ISO 19123-1
 
-The data dictionary (Annex F) for ISO 19123-1 was derived from the ISO/TC 211 HM and merged into the standard document. Unlike ISO 19170-1 and CityGML 3.0, this was a one-time process, not an automated update of a complete document.
+The data dictionary (Annex F) for ISO 19123-1 was derived from the ISO/TC 211 HM and manually merged into the standard document. Unlike ISO 19170-1 and CityGML 3.0, this was a one-time process, not an automated update of a complete document.
 
 
 
 ## Experiences and identified issues
 
-Some issues that have been identified in the MDD pilots:
+Some issues that have been identified from the MDD pilots:
 
-- Tools for documentation need to be able to update the content of documents from changes in the UML model, instead of producing a complete new document. 
-- ISO/TC 211 standards and OGC standards have used many different structures and layouts for data dictionaries (for representing classes, attributes and associations). Such differences can be avoided with MDD and a standardized layout.
+- Completeness of the UML model is essential, and most important: definitions at all levels in the model. 
+- A model must be structured as a story with diagrams in correct order to ensure the correct order in the document.
 - The different structural approaches in ISO 19170-1 and OGC CityGML (integrated dictionary or separate clauses) can be configured.
-- Should the model-derived content in standards documents be purely machine-written, or can some content in between be manually written? Manually written content should be avoided for the clauses in question.
+- Tools for documentation need to be able to update the content of documents from changes in the UML model (like for ISO 19170-1 and CityGML), instead of producing a complete new document (like for ISO 19123-1). 
+- ISO/TC 211 standards and OGC standards have used many different structures and layouts for data dictionaries (for representing classes, attributes and associations). Such differences can be avoided with MDD and a standardized layout.
+- Manually written content should be avoided for the model documentation clauses, in order to simplify the document derivation and maintenance. 
 
-The ISO online authoring tool will be tested in the ISO 19103 revision project. For the automated documentation process, we will need functionality for importing documents into the authoring tool. Metanorma supports the XML format that is used, but we do not yet know whether the online tool will allow for import.
+The ISO online authoring tool will be tested in the ISO 19103 revision project. To be able to combine the online tool with MDD, one will need functionality for importing documents into the authoring tool. Metanorma supports the XML format that is used, but we do not yet know whether the online tool will allow for import.
 
 We also see that in some cases, documenting requirements in the notes field in a UML model is not sufficient, for example for formulas. A possible approach is to provide links to an extended description.
 
 
 
-# Recomendations to the ISO/TC 211 plenary
+# Recommendations to the ISO/TC 211 plenary
 
-- We recommend to use MDD for ISO/TC 211 standards as the main way of documenting UML models. NOTE: This will requires an early involvement of modelling expertice in standardization projects, to help the project getting started with UML in the best way.
+- We recommend to use MDD for ISO/TC 211 standards as the main way of documenting UML models. NOTE: This will require an early involvement of modelling expertice in standardization projects, to help the project getting started with UML in the best way and ensure the quality of the UML model.
 
 - We recommend to set up a NWIP for standardizing the conceptual model for a modular specification. This should be done in collaboration with OGC.
 
